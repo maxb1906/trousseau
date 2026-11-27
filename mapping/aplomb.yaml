@@ -1,0 +1,298 @@
+# Table de correspondance Aplomb → paramètres de stratégie de groupe.
+#
+# Versionnée dans le dépôt Trousseau (cadrage § 7) ; Aplomb ne fait que la lire.
+# Établie sur le catalogue d'Aplomb v2.0.0 (assets/rules.yaml, 57 règles) : chaque
+# règle y figure, corrigeable par GPO ou non.
+#
+# Champs :
+#   aplomb    identifiant de la règle Aplomb
+#   fixable   true (une GPO règle le problème), partial (la GPO aide sans suffire),
+#             false (pas de correction par GPO)
+#   match     any (un des paramètres suffit, défaut) | all (tous sont nécessaires)
+#   settings  paramètres attendus :
+#     kind    registry       clé de Registry.pol, de GptTmpl.inf [Registry Values]
+#                            ou d'une préférence GPP Registry (HKLM, sans préfixe)
+#             system_access  GptTmpl.inf [System Access]
+#             service        GptTmpl.inf [Service General Setting] (2 auto, 3 manuel, 4 désactivé)
+#             group          [Group Membership] ou GPP Groups.xml (name = *SID du groupe)
+#     expect  equals | in | min | max | mask (bits à 1) | present
+#   note      précision FR/EN affichée dans le rapport
+version: 1
+aplomb_catalog: "2.0.0"
+rules:
+  # ---------------------------------------------------------------- Système
+  - aplomb: SYS-001
+    fixable: true
+    match: all
+    settings:
+      - {kind: registry, key: 'Software\Microsoft\Windows\CurrentVersion\Policies\System', name: EnableLUA, expect: {equals: "1"}}
+      - {kind: registry, key: 'Software\Microsoft\Windows\CurrentVersion\Policies\System', name: ConsentPromptBehaviorAdmin, expect: {in: ["1", "2", "3", "4", "5"]}}
+  - aplomb: SYS-002
+    fixable: true
+    settings:
+      - {kind: registry, key: 'Software\Policies\Microsoft\Windows\Installer', name: AlwaysInstallElevated, expect: {equals: "0"}}
+  - aplomb: SYS-003
+    fixable: true
+    settings:
+      - {kind: registry, key: 'SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services', name: UserAuthentication, expect: {equals: "1"}}
+  - aplomb: SYS-004
+    fixable: true
+    settings:
+      - {kind: registry, key: 'Software\Policies\Microsoft\Windows NT\DNSClient', name: EnableMulticast, expect: {equals: "0"}}
+  - aplomb: SYS-005
+    fixable: partial
+    settings:
+      - {kind: registry, key: 'Software\Policies\Microsoft\Windows NT\DNSClient', name: EnableNetbios, expect: {equals: "0"}}
+    note:
+      fr: Stratégie « Configurer les paramètres NetBIOS » (Windows 11 22H2+, Server 2025) ; sur les versions antérieures, NetbiosOptions se règle par interface (DHCP ou GPP Registre).
+      en: '"Configure NetBIOS settings" policy (Windows 11 22H2+, Server 2025); on earlier versions NetbiosOptions is set per interface (DHCP or GPP Registry).'
+  - aplomb: SYS-006
+    fixable: true
+    settings:
+      - {kind: registry, key: 'SYSTEM\CurrentControlSet\Control\SecurityProviders\WDigest', name: UseLogonCredential, expect: {equals: "0"}}
+    note:
+      fr: Modèle d'administration « MS Security Guide » (SecGuide.admx) ou préférence Registre.
+      en: '"MS Security Guide" administrative template (SecGuide.admx) or a Registry preference.'
+  - aplomb: SYS-007
+    fixable: true
+    settings:
+      - {kind: registry, key: 'SYSTEM\CurrentControlSet\Control\Lsa', name: RunAsPPL, expect: {in: ["1", "2"]}}
+  - aplomb: SYS-008
+    fixable: true
+    match: all
+    settings:
+      - {kind: registry, key: 'Software\Policies\Microsoft\Windows\DeviceGuard', name: EnableVirtualizationBasedSecurity, expect: {equals: "1"}}
+      - {kind: registry, key: 'Software\Policies\Microsoft\Windows\DeviceGuard', name: LsaCfgFlags, expect: {in: ["1", "2"]}}
+  - aplomb: SYS-009
+    fixable: false
+    note:
+      fr: "Fonctionnalité Windows à désinstaller (Disable-WindowsOptionalFeature), pas un paramètre de stratégie."
+      en: "A Windows feature to uninstall (Disable-WindowsOptionalFeature), not a policy setting."
+  - aplomb: SYS-010
+    fixable: true
+    settings:
+      - {kind: registry, key: 'Software\Policies\Microsoft\Windows\PowerShell\ScriptBlockLogging', name: EnableScriptBlockLogging, expect: {equals: "1"}}
+  - aplomb: SYS-011
+    fixable: true
+    settings:
+      - {kind: registry, key: 'Software\Microsoft\Windows\CurrentVersion\Policies\Explorer', name: NoDriveTypeAutoRun, expect: {mask: 4}}
+      - {kind: registry, key: 'Software\Microsoft\Windows\CurrentVersion\Policies\Explorer', name: NoAutorun, expect: {equals: "1"}}
+  - aplomb: SYS-012
+    fixable: partial
+    settings:
+      - {kind: registry, key: 'Software\Policies\Microsoft\Windows\WindowsUpdate\AU', name: NoAutoUpdate, expect: {equals: "0"}}
+    note:
+      fr: "La GPO active les mises à jour automatiques mais ne les installe pas d'elle-même."
+      en: "The GPO enables automatic updates but does not install them by itself."
+  - aplomb: SYS-013
+    fixable: false
+    note:
+      fr: "Réglage du firmware UEFI."
+      en: "A UEFI firmware setting."
+
+  # ---------------------------------------------------------------- Services
+  - aplomb: SVC-001
+    fixable: false
+    note:
+      fr: "Corriger le chemin du service (registre local)."
+      en: "Fix the service path (local registry)."
+  - aplomb: SVC-002
+    fixable: false
+    note:
+      fr: "Droits NTFS du programme du service."
+      en: "NTFS rights on the service binary."
+  - aplomb: SVC-003
+    fixable: false
+    note:
+      fr: "Droits sur la clé de registre du service."
+      en: "Rights on the service registry key."
+  - aplomb: SVC-004
+    fixable: false
+    note:
+      fr: "Réinstaller le logiciel dans Program Files."
+      en: "Reinstall the software under Program Files."
+  - aplomb: SVC-005
+    fixable: true
+    settings:
+      - {kind: service, name: Spooler, expect: {equals: "4"}}
+
+  # ---------------------------------------------------------------- Tâches
+  - aplomb: TSK-001
+    fixable: false
+    note:
+      fr: "Droits NTFS du fichier lancé par la tâche."
+      en: "NTFS rights on the file run by the task."
+  - aplomb: TSK-002
+    fixable: false
+  - aplomb: TSK-003
+    fixable: false
+    note:
+      fr: "Tâche à analyser (possible persistance malveillante)."
+      en: "Task to investigate (possible malicious persistence)."
+  - aplomb: TSK-004
+    fixable: false
+  - aplomb: TSK-005
+    fixable: false
+
+  # ---------------------------------------------------------------- Comptes
+  - aplomb: ACC-001
+    fixable: true
+    settings:
+      - {kind: system_access, name: MinimumPasswordLength, expect: {min: 12}}
+    note:
+      fr: "Pour les comptes du domaine, seule la GPO liée à la racine du domaine compte ; ailleurs elle ne règle que les comptes locaux."
+      en: "For domain accounts only the GPO linked to the domain root counts; elsewhere it only sets local accounts."
+  - aplomb: ACC-002
+    fixable: true
+    settings:
+      - {kind: system_access, name: LockoutBadCount, expect: {min: 1}}
+  - aplomb: ACC-003
+    fixable: true
+    settings:
+      - {kind: system_access, name: MinimumPasswordLength, expect: {min: 14}}
+  - aplomb: ACC-004
+    fixable: true
+    settings:
+      - {kind: system_access, name: PasswordComplexity, expect: {equals: "1"}}
+      - {kind: system_access, name: MinimumPasswordLength, expect: {min: 14}}
+  - aplomb: ACC-005
+    fixable: true
+    settings:
+      - {kind: system_access, name: EnableGuestAccount, expect: {equals: "0"}}
+  - aplomb: ACC-006
+    fixable: true
+    settings:
+      - {kind: system_access, name: EnableAdminAccount, expect: {equals: "0"}}
+  - aplomb: ACC-007
+    fixable: true
+    settings:
+      - {kind: group, name: '*S-1-5-32-544', expect: {present: true}}
+    note:
+      fr: "Groupes restreints ou préférence « Groupes locaux » sur Administrateurs (S-1-5-32-544)."
+      en: "Restricted groups or a \"Local Groups\" preference on Administrators (S-1-5-32-544)."
+  - aplomb: ACC-008
+    fixable: false
+  - aplomb: ACC-009
+    fixable: false
+  - aplomb: ACC-010
+    fixable: true
+    settings:
+      - {kind: registry, key: 'Software\Microsoft\Windows\CurrentVersion\Policies\LAPS', name: BackupDirectory, expect: {in: ["1", "2"]}}
+      - {kind: registry, key: 'Software\Policies\Microsoft Services\AdmPwd', name: AdmPwdEnabled, expect: {equals: "1"}}
+
+  # ---------------------------------------------------------------- BitLocker
+  - aplomb: BDE-001
+    fixable: partial
+    settings:
+      - {kind: registry, key: 'SOFTWARE\Policies\Microsoft\FVE', name: OSEncryptionType, expect: {present: true}}
+      - {kind: registry, key: 'SOFTWARE\Policies\Microsoft\FVE', name: UseAdvancedStartup, expect: {present: true}}
+    note:
+      fr: "La GPO configure BitLocker sans déclencher le chiffrement (script, Intune ou MBAM nécessaire)."
+      en: "The GPO configures BitLocker without starting encryption (script, Intune or MBAM needed)."
+  - aplomb: BDE-002
+    fixable: false
+  - aplomb: BDE-003
+    fixable: true
+    match: all
+    settings:
+      - {kind: registry, key: 'SOFTWARE\Policies\Microsoft\FVE', name: UseAdvancedStartup, expect: {equals: "1"}}
+      - {kind: registry, key: 'SOFTWARE\Policies\Microsoft\FVE', name: UseTPMPIN, expect: {in: ["1", "2"]}}
+  - aplomb: BDE-004
+    fixable: false
+  - aplomb: BDE-005
+    fixable: partial
+    settings:
+      - {kind: registry, key: 'SOFTWARE\Policies\Microsoft\FVE', name: FDVEncryptionType, expect: {present: true}}
+    note:
+      fr: "La GPO configure les lecteurs de données sans les chiffrer."
+      en: "The GPO configures data drives without encrypting them."
+  - aplomb: BDE-006
+    fixable: true
+    settings:
+      - {kind: registry, key: 'SOFTWARE\Policies\Microsoft\FVE', name: OSRequireActiveDirectoryBackup, expect: {equals: "1"}}
+      - {kind: registry, key: 'SOFTWARE\Policies\Microsoft\FVE', name: OSActiveDirectoryBackup, expect: {equals: "1"}}
+
+  # ---------------------------------------------------------------- Defender
+  - aplomb: DEF-001
+    fixable: true
+    settings:
+      - {kind: registry, key: 'Software\Policies\Microsoft\Windows Defender\Real-Time Protection', name: DisableRealtimeMonitoring, expect: {equals: "0"}}
+    note:
+      fr: "Vérifier aussi qu'aucune GPO ne définit DisableAntiSpyware = 1."
+      en: "Also check that no GPO sets DisableAntiSpyware = 1."
+  - aplomb: DEF-002
+    fixable: false
+    note:
+      fr: "La protection contre les falsifications se gère par Intune ou le portail Defender."
+      en: "Tamper protection is managed by Intune or the Defender portal."
+  - aplomb: DEF-003
+    fixable: false
+  - aplomb: DEF-004
+    fixable: partial
+    settings:
+      - {kind: registry, key: 'Software\Policies\Microsoft\Windows Defender\Exclusions', name: Exclusions_Paths, expect: {equals: "0"}}
+    note:
+      fr: "Retirer les exclusions larges définies dans les GPO (Exclusions\\Paths, Extensions, Processes)."
+      en: "Remove broad exclusions defined in GPOs (Exclusions\\Paths, Extensions, Processes)."
+  - aplomb: DEF-005
+    fixable: true
+    settings:
+      - {kind: registry, key: 'Software\Policies\Microsoft\Windows Defender\Spynet', name: SpynetReporting, expect: {in: ["1", "2"]}}
+  - aplomb: DEF-006
+    fixable: true
+    settings:
+      - {kind: registry, key: 'Software\Policies\Microsoft\Windows Defender', name: PUAProtection, expect: {equals: "1"}}
+  - aplomb: DEF-007
+    fixable: true
+    settings:
+      - {kind: registry, key: 'Software\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\ASR', name: ExploitGuard_ASR_Rules, expect: {equals: "1"}}
+
+  # ---------------------------------------------------------------- SMB
+  - aplomb: SMB-001
+    fixable: false
+    note:
+      fr: "Droits du partage et NTFS."
+      en: "Share and NTFS rights."
+  - aplomb: SMB-002
+    fixable: false
+  - aplomb: SMB-003
+    fixable: true
+    settings:
+      - {kind: registry, key: 'SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters', name: SMB1, expect: {equals: "0"}}
+    note:
+      fr: "Modèle « MS Security Guide » (Configurer le serveur SMB v1)."
+      en: "\"MS Security Guide\" template (Configure SMB v1 server)."
+  - aplomb: SMB-004
+    fixable: true
+    settings:
+      - {kind: registry, key: 'SYSTEM\CurrentControlSet\Services\mrxsmb10', name: Start, expect: {equals: "4"}}
+  - aplomb: SMB-005
+    fixable: true
+    settings:
+      - {kind: registry, key: 'System\CurrentControlSet\Services\LanManServer\Parameters', name: RequireSecuritySignature, expect: {equals: "1"}}
+  - aplomb: SMB-006
+    fixable: true
+    settings:
+      - {kind: registry, key: 'Software\Policies\Microsoft\Windows\LanmanWorkstation', name: AllowInsecureGuestAuth, expect: {equals: "0"}}
+
+  # ---------------------------------------------------------------- Pare-feu
+  - aplomb: FW-001
+    fixable: true
+    match: all
+    settings:
+      - {kind: registry, key: 'SOFTWARE\Policies\Microsoft\WindowsFirewall\DomainProfile', name: EnableFirewall, expect: {equals: "1"}}
+      - {kind: registry, key: 'SOFTWARE\Policies\Microsoft\WindowsFirewall\PrivateProfile', name: EnableFirewall, expect: {equals: "1"}}
+      - {kind: registry, key: 'SOFTWARE\Policies\Microsoft\WindowsFirewall\PublicProfile', name: EnableFirewall, expect: {equals: "1"}}
+  - aplomb: FW-002
+    fixable: true
+    match: all
+    settings:
+      - {kind: registry, key: 'SOFTWARE\Policies\Microsoft\WindowsFirewall\DomainProfile', name: DefaultInboundAction, expect: {equals: "1"}}
+      - {kind: registry, key: 'SOFTWARE\Policies\Microsoft\WindowsFirewall\PrivateProfile', name: DefaultInboundAction, expect: {equals: "1"}}
+      - {kind: registry, key: 'SOFTWARE\Policies\Microsoft\WindowsFirewall\PublicProfile', name: DefaultInboundAction, expect: {equals: "1"}}
+  - aplomb: FW-003
+    fixable: false
+  - aplomb: FW-004
+    fixable: false
+  - aplomb: FW-005
+    fixable: false

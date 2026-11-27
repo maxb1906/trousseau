@@ -1,0 +1,15 @@
+{
+  "meta": {"tool": "aplomb", "version": "2.0.0", "schema": 1, "generated_at": "2026-11-20T08:30:00Z", "lang": "fr", "profile": "workstation"},
+  "host": {"name": "PC-001", "os": "Windows 11 Entreprise", "role": "workstation", "arch": "amd64", "join_type": "domain",
+           "domain": "lab.local", "computer_dn": "CN=PC-001,OU=Postes,DC=lab,DC=local", "entra_joined": false, "user": "LAB\\technicien", "elevated": true, "firmware": "uefi"},
+  "checks": [
+    {"rule": "SYS-002", "category": "system", "status": "fail", "level": "critical", "gpo": true},
+    {"rule": "SYS-004", "category": "system", "status": "fail", "level": "warning"},
+    {"rule": "SYS-010", "category": "system", "status": "fail", "level": "info"},
+    {"rule": "FW-001", "category": "firewall", "status": "fail", "level": "critical"},
+    {"rule": "ACC-001", "category": "accounts", "status": "fail", "level": "warning"},
+    {"rule": "SVC-001", "category": "services", "status": "fail", "level": "critical"},
+    {"rule": "SMB-005", "category": "smb", "status": "pass", "level": "warning"},
+    {"rule": "XYZ-999", "category": "system", "status": "fail", "level": "info"}
+  ]
+}

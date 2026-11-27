@@ -33,7 +33,7 @@ func (f *fakeShell) Open(string) error                       { return nil }
 func TestAuditFlow(t *testing.T) {
 	a := New("test", "fr")
 	sh := &fakeShell{done: make(chan struct{})}
-	a.SetShell(sh)
+	a.setShell(sh)
 	a.collect = func(_ context.Context, o engine.CollectOptions) (*model.Snapshot, error) {
 		o.Progress("users", 3, 12)
 		return testlab.Vulnerable().Snapshot, nil

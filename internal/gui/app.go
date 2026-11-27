@@ -57,8 +57,8 @@ func New(version, lang string) *App {
 	return &App{version: version, lang: i18n.Normalize(lang), collect: engine.Collect}
 }
 
-// SetShell attaches the window.
-func (a *App) SetShell(s Shell) { a.shell = s }
+// setShell attaches the window.
+func (a *App) setShell(s Shell) { a.shell = s }
 
 func (a *App) emit(ev string, data any) {
 	if a.shell != nil {

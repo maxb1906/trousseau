@@ -40,6 +40,9 @@ func WebView2Version() string {
 
 // Available reports whether the window can open.
 func Available(assets fs.FS) error {
+	if !tagsOK {
+		return ErrNoFrontend
+	}
 	if WebView2Version() == "" {
 		return ErrNoWebView2
 	}
@@ -55,7 +58,7 @@ func Run(a *App, o RunOptions) error {
 		return err
 	}
 	sh := &shell{}
-	a.SetShell(sh)
+	a.setShell(sh)
 	// WebView2 profile in a per-process temporary folder, removed at exit:
 	// the portable exe leaves nothing behind.
 	data := filepath.Join(os.TempDir(), "trousseau-webview2", strconv.Itoa(os.Getpid()))

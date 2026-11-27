@@ -120,6 +120,19 @@ func hybConnector(c *Ctx) Outcome {
 
 var reRunningOn = regexp.MustCompile(`(?i)running on computer\s+([A-Za-z0-9_.-]+)`)
 
+// EntraConnectServers returns the server names found in connector descriptions.
+func (c *Ctx) EntraConnectServers() []string {
+	var out []string
+	seen := map[string]bool{}
+	for _, u := range c.Connectors() {
+		if m := reRunningOn.FindStringSubmatch(u.Description); m != nil && !seen[strings.ToUpper(m[1])] {
+			seen[strings.ToUpper(m[1])] = true
+			out = append(out, strings.ToUpper(m[1]))
+		}
+	}
+	return out
+}
+
 func hybServer(c *Ctx) Outcome {
 	var f []Finding
 	seen := map[string]bool{}

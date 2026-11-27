@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="{{.Lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>Trousseau — {{.Inventory.Domain}} — {{date .CollectedAt}}</title>
+<style>{{css}}</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">{{logo}}<div><div class="name">Trousseau</div><div class="tag">{{t "report.tagline"}}</div></div></div>
+  <div class="title"><h1>{{t "report.title"}} — {{.Inventory.Domain}}</h1>
+    <div class="meta">
+      <span><b>{{t "report.account"}}</b> {{.Source.Account}}</span>
+      <span><b>{{t "report.machine"}}</b> {{.Source.Machine}}</span>
+      <span><b>{{t "report.dc"}}</b> {{.Source.DC}}</span>
+      <span><b>{{t "report.bind"}}</b> {{bind .Source.BindMode}}</span>
+      <span><b>{{t "report.collected"}}</b> {{datetime .CollectedAt}} ({{duration .DurationMS}})</span>
+      <span><b>{{t "report.version"}}</b> {{.Version}}</span>
+    </div>
+  </div>
+</header>
+<main>
+<div class="note warn">{{t "report.authorized"}}</div>
+{{if eq .Source.BindMode "ldap"}}<div class="note crit">{{t "report.bind_unsigned"}}</div>{{end}}
+
+<section id="score">
+  <div class="scores">
+    <div class="card global">
+      <div class="grade grade-{{.Score.Grade}}">{{.Score.Grade}}</div>
+      <div><div class="big">{{scoreText .Score.Score}}<small>/100</small></div>
+        <div class="muted">{{t "report.global"}}{{if .Score.Capped}} · {{t "report.capped"}}{{end}}</div>
+        <div class="muted">{{t "report.coverage" "n" (print .Score.Coverage)}}</div></div>
+    </div>
+    {{range .Score.Families}}
+    <div class="card fam">
+      <div class="grade sm grade-{{.Grade}}">{{.Grade}}</div>
+      <div><div class="famname">{{.Family}} · {{fam .Family}}</div>
+        <div class="big sm">{{scoreText .Score}}<small>/100</small></div>
+        <div class="counts">
+          {{if .Counts.Critical}}<span class="b b-critical">{{.Counts.Critical}} {{t "sev.critical"}}</span>{{end}}
+          {{if .Counts.High}}<span class="b b-high">{{.Counts.High}} {{t "sev.high"}}</span>{{end}}
+          {{if .Counts.Medium}}<span class="b b-medium">{{.Counts.Medium}} {{t "sev.medium"}}</span>{{end}}
+          <span class="b b-pass">{{.Counts.Pass}} {{t "status.pass"}}</span>
+          {{if .Counts.NotEvaluable}}<span class="b b-na">{{.Counts.NotEvaluable}} {{t "status.not_evaluable"}}</span>{{end}}
+        </div></div>
+    </div>
+    {{end}}
+  </div>
+</section>
+
+{{if .Top}}
+<section id="top">
+  <h2>{{t "report.top"}}</h2>
+  <table class="list">
+    <thead><tr><th>#</th><th>{{t "report.control"}}</th><th>{{t "report.severity"}}</th><th>{{t "report.objects"}}</th><th>{{t "report.effort"}}</th></tr></thead>
+    <tbody>
+    {{range .Top}}<tr><td>{{.Rank}}</td><td><a href="#{{.ID}}">{{.ID}}</a> — {{.Title}}</td><td><span class="b b-{{.Severity}}">{{sev .Severity}}</span></td><td>{{.Count}}</td><td>{{effort .Effort}}</td></tr>{{end}}
+    </tbody>
+  </table>
+</section>
+{{end}}
+
+<section id="paths">
+  <h2>{{t "report.paths"}}</h2>
+  <p class="muted">{{t "report.paths_intro"}}</p>
+  {{if .Paths}}
+  <ul class="paths">
+    {{range .Paths}}<li><span class="b b-{{.Severity}}">{{sev .Severity}}</span>
+      {{range $i, $s := .Steps}}{{if $i}}<span class="arrow">→</span>{{end}}<span class="step k-{{$s.Kind}}">{{$s.Text}}</span>{{end}}
+      <a class="ref" href="#{{.Check}}">{{.Check}}</a></li>{{end}}
+  </ul>
+  {{else}}<p class="ok">{{t "report.no_paths"}}</p>{{end}}
+</section>
+
+<section id="controls">
+  <div class="h2row"><h2>{{t "report.controls"}}</h2>
+    <div class="filters" role="group">
+      <button data-f="all" class="on">{{t "report.filter.all"}}</button>
+      <button data-f="fail">{{t "report.filter.fail"}}</button>
+      <button data-f="not_evaluable">{{t "report.filter.not_evaluable"}}</button>
+      <button data-f="info">{{t "report.filter.info"}}</button>
+      <button data-f="pass">{{t "report.filter.pass"}}</button>
+      <button id="expand">{{t "report.expand"}}</button>
+    </div></div>
+  {{range $f := families}}
+  <h3>{{$f}} — {{fam $f}}</h3>
+  {{range $.Results}}{{if eq .Family $f}}
+  <details class="ctl st-{{.Status}}" id="{{.ID}}" data-status="{{.Status}}" {{if eq .Status "fail"}}{{if eq .Severity "critical"}}open{{end}}{{end}}>
+    <summary>
+      <span class="b b-{{.Status}}">{{status .Status}}</span>
+      <span class="id">{{.ID}}</span>
+      <span class="ttl">{{.Title}}</span>
+      {{if eq .Status "fail"}}<span class="b b-{{.Severity}}">{{sev .Severity}}</span>{{end}}
+      {{if .Findings}}<span class="cnt">{{len .Findings}}</span>{{end}}
+    </summary>
+    <div class="body">
+      <p>{{.Summary}}</p>
+      {{if .Note}}<p class="note {{if eq .Status "not_evaluable"}}na{{else}}info{{end}}">{{.Note}}</p>{{end}}
+      {{if .Findings}}
+      <table class="findings">
+        <thead><tr><th>{{t "report.object"}}</th><th>{{t "report.severity"}}</th><th>{{t "report.detail"}}</th></tr></thead>
+        <tbody>
+        {{range .Findings}}<tr>
+          <td class="obj">{{.Object}}{{if .DN}}<div class="dn">{{.DN}}</div>{{end}}</td>
+          <td><span class="b b-{{.Severity}}">{{sev .Severity}}</span></td>
+          <td>{{.Message}}
+            {{if .Evidence}}<div class="ev"><div class="lbl">{{t "report.evidence"}}</div>{{range .Evidence}}<div><code>{{if .DN}}{{.DN}} · {{end}}{{.Attribute}}</code> = <code class="v">{{.Value}}</code></div>{{end}}</div>{{end}}
+            {{if .Remediation}}<div class="lbl">{{t "report.remediation_ps"}}</div><pre>{{.Remediation}}</pre>{{end}}
+          </td></tr>{{end}}
+        </tbody>
+      </table>
+      {{end}}
+      {{if .Remediation}}<p class="rem"><b>{{t "report.remediation"}}</b> {{.Remediation}}</p>{{end}}
+      {{if .Refs}}<p class="muted small">{{t "report.refs"}} {{join .Refs ", "}}</p>{{end}}
+    </div>
+  </details>
+  {{end}}{{end}}
+  {{end}}
+</section>
+
+{{with .Aplomb}}
+<section id="aplomb">
+  <h2>{{t "report.aplomb"}}</h2>
+  <p class="muted">{{t "report.aplomb_intro" "catalog" .Catalog}}</p>
+  {{with .Host}}
+  <h3>{{t "report.aplomb_host" "host" .Host}}</h3>
+  {{if not .Found}}<p class="note warn">{{t "report.aplomb_not_found"}}</p>{{end}}
+  {{if .Effective}}
+  <p><b>{{t "report.effective"}}</b>
+    {{range .Effective.Applied}}<span class="chip">{{.Precedence}}. {{.Name}}{{if .Link.Enforced}} ⚑{{end}}</span>{{end}}</p>
+  {{end}}
+  <table class="list">
+    <thead><tr><th>Aplomb</th><th>{{t "report.diagnosis"}}</th><th>{{t "report.detail"}}</th></tr></thead>
+    <tbody>
+    {{range .Diagnoses}}<tr>
+      <td><b>{{.Aplomb}}</b><div class="muted small">{{.Level}}</div></td>
+      <td><span class="b d-{{.Status}}">{{diag .Status}}</span></td>
+      <td>{{if .Setting}}<code>{{.Setting}}</code> {{.Expect}}<br>{{end}}
+        {{with .Winning}}{{t "report.winning"}} « {{.GPO}} » = <code>{{.Value}}</code><br>{{end}}
+        {{range .Candidates}}{{t "report.candidate"}} « {{.GPO}} » : {{reason .Reason}}<br>{{end}}
+        {{if eq .Status "missing"}}{{if .TargetOU}}{{t "report.create_gpo" "ou" .TargetOU}}<br>{{end}}{{end}}
+        {{if .Note.FR}}<span class="muted">{{tr .Note}}</span>{{end}}
+      </td></tr>{{end}}
+    </tbody>
+  </table>
+  {{end}}
+  <h3>{{t "report.aplomb_coverage"}}</h3>
+  <p>
+    <span class="b d-covered">{{index .Counts "covered"}} {{diag "covered"}}</span>
+    <span class="b d-conflict">{{index .Counts "conflict"}} {{diag "conflict"}}</span>
+    <span class="b d-uncovered">{{index .Counts "uncovered"}} {{diag "uncovered"}}</span>
+    <span class="b d-not_fixable">{{index .Counts "not_fixable"}} {{diag "not_fixable"}}</span>
+  </p>
+  <table class="list">
+    <thead><tr><th>Aplomb</th><th>{{t "report.status"}}</th><th>{{t "report.settings_gpos"}}</th></tr></thead>
+    <tbody>
+    {{range .Coverage}}{{if ne .Status "not_fixable"}}<tr>
+      <td><b>{{.Aplomb}}</b>{{if eq .Fixable "partial"}}<div class="muted small">{{t "report.partial"}}</div>{{end}}</td>
+      <td><span class="b d-{{.Status}}">{{diag .Status}}</span></td>
+      <td>{{range .Settings}}<div><code>{{.Setting}}</code> {{.Expect}}
+        {{range .GPOs}}<div class="sub">« {{.GPO}} » = <code>{{.Value}}</code> {{if .Compliant}}✓{{else}}✗{{end}}{{if .LinkedTo}} · {{join .LinkedTo ", "}}{{else}} · {{t "report.not_linked"}}{{end}}</div>{{end}}</div>{{end}}
+        {{if .Note.FR}}<div class="muted small">{{tr .Note}}</div>{{end}}</td></tr>{{end}}{{end}}
+    </tbody>
+  </table>
+</section>
+{{end}}
+
+<section id="inventory">
+  <h2>{{t "report.inventory"}}</h2>
+  <div class="grid">
+    <div class="card"><h4>{{t "report.domain"}}</h4>
+      <dl><dt>DNS</dt><dd>{{.Inventory.Domain}}</dd><dt>NetBIOS</dt><dd>{{.Inventory.NetBIOS}}</dd><dt>SID</dt><dd><code>{{.Inventory.SID}}</code></dd>
+      <dt>{{t "report.domain_level"}}</dt><dd>{{.Inventory.DomainLevel}}</dd><dt>{{t "report.forest_level"}}</dt><dd>{{.Inventory.ForestLevel}}</dd>
+      <dt>{{t "report.recycle_bin"}}</dt><dd>{{.Inventory.RecycleBin}}</dd></dl></div>
+    <div class="card"><h4>{{t "report.objects_count"}}</h4>
+      <dl><dt>{{t "report.users"}}</dt><dd>{{.Inventory.Counts.Users}} ({{.Inventory.Counts.EnabledUsers}} {{t "report.enabled_l"}})</dd>
+      <dt>{{t "report.computers"}}</dt><dd>{{.Inventory.Counts.Computers}} ({{.Inventory.Counts.EnabledComputers}} {{t "report.enabled_l"}})</dd>
+      <dt>{{t "report.groups"}}</dt><dd>{{.Inventory.Counts.Groups}}</dd><dt>OU</dt><dd>{{.Inventory.Counts.OUs}}</dd><dt>GPO</dt><dd>{{.Inventory.Counts.GPOs}}</dd>
+      <dt>{{t "report.privileged"}}</dt><dd>{{.Inventory.PrivilegedCount}}</dd></dl></div>
+    <div class="card"><h4>{{t "report.dcs"}}</h4>
+      <ul>{{range .Inventory.DCs}}<li><b>{{.Name}}</b> — {{.OS}}{{if .ReadOnly}} (RODC){{end}}</li>{{end}}</ul></div>
+  </div>
+  <h3>{{t "report.ous"}}</h3>
+  <table class="list"><thead><tr><th>OU</th><th>{{t "report.objects"}}</th><th>{{t "report.links"}}</th></tr></thead><tbody>
+  {{range .Inventory.OUs}}<tr><td>{{.Name}}<div class="dn">{{.DN}}</div></td><td>{{.Objects}}</td><td>{{if .Blocked}}<span class="b b-medium">{{t "report.blocked"}}</span> {{end}}{{join .Links " · "}}</td></tr>{{end}}
+  </tbody></table>
+  <h3>GPO</h3>
+  <table class="list"><thead><tr><th>GPO</th><th>{{t "report.status"}}</th><th>{{t "report.linked_to"}}</th><th>SYSVOL</th></tr></thead><tbody>
+  {{range .Inventory.GPOs}}<tr><td>{{.Name}}<div class="dn">{{.GUID}} · v{{.Version}}{{if .WMI}} · WMI{{end}}</div></td><td>{{.Status}}</td><td>{{if .Linked}}{{join .Linked ", "}}{{else}}<span class="muted">{{t "report.not_linked"}}</span>{{end}}</td><td>{{if .Readable}}✓{{else}}✗{{end}}</td></tr>{{end}}
+  </tbody></table>
+  {{if .Inventory.Trusts}}<h3>{{t "report.trusts"}}</h3>
+  <table class="list"><thead><tr><th>{{t "report.partner"}}</th><th>{{t "report.direction"}}</th><th>trustAttributes</th></tr></thead><tbody>
+  {{range .Inventory.Trusts}}<tr><td>{{.Partner}}</td><td>{{.Direction}}</td><td><code>{{.Attributes}}</code></td></tr>{{end}}</tbody></table>{{end}}
+</section>
+
+{{if .Gaps}}
+<section id="gaps">
+  <h2>{{t "report.gaps"}}</h2>
+  <ul>{{range .Gaps}}<li><b>{{.Text}}</b> <span class="muted">— {{.Reason}}</span></li>{{end}}</ul>
+</section>
+{{end}}
+</main>
+<footer>{{t "report.footer" "version" .Version}} · {{datetime .GeneratedAt}}</footer>
+<script>{{js}}</script>
+</body>
+</html>

@@ -593,6 +593,14 @@ func (c *Ctx) SensitiveContainers() map[string][]string {
 			add(u.DN, u.SAM)
 		}
 	}
+	// The Entra Connect server is a tier-0 asset (HYB-003).
+	for _, name := range c.EntraConnectServers() {
+		for _, pc := range c.Snap.Computers {
+			if strings.EqualFold(strings.TrimSuffix(pc.SAM, "$"), name) {
+				add(pc.DN, pc.SAM+" (Entra Connect)")
+			}
+		}
+	}
 	return out
 }
 

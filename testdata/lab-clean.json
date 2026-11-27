@@ -1,0 +1,990 @@
+{
+ "schema": 1,
+ "tool": "trousseau",
+ "version": "testlab",
+ "collected_at": "2026-11-20T09:00:00Z",
+ "duration_ms": 4200,
+ "source": {
+  "account": "LAB\\auditeur",
+  "machine": "PC-001",
+  "dc": "dc1.lab.local",
+  "domain": "lab.local",
+  "forest": "lab.local",
+  "bind_mode": "ldaps"
+ },
+ "root_dse": {
+  "default_naming_context": "DC=lab,DC=local",
+  "configuration_naming_context": "CN=Configuration,DC=lab,DC=local",
+  "schema_naming_context": "CN=Schema,CN=Configuration,DC=lab,DC=local",
+  "root_domain_naming_context": "DC=lab,DC=local",
+  "dns_host_name": "dc1.lab.local",
+  "domain_functionality": 7,
+  "forest_functionality": 7,
+  "dc_functionality": 7
+ },
+ "domain": {
+  "dn": "DC=lab,DC=local",
+  "sid": "S-1-5-21-1111111111-2222222222-3333333333",
+  "when_created": "2020-01-16T09:00:00Z",
+  "sd": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAADHNTpCjmt0hFWhrsYAAgAAAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GAAIAAAQAKAINAAAAAAAUAP8BDwABAQAAAAAABRIAAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgACAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgcCAAAAABgAvwEOAAECAAAAAAAFIAAAACACAAAAABQAlAACAAEBAAAAAAAFCwAAAAUAOAAAAQAAAQAAAKr2MREHnNER958AwE/C3NIBBQAAAAAABRUAAADHNTpCjmt0hFWhrsYEAgAABQA4AAABAAABAAAArfYxEQec0RH3nwDAT8Lc0gEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgQCAAAFACgAAAEAAAEAAACq9jERB5zREfefAMBPwtzSAQEAAAAAAAUJAAAABQAsAAABAAABAAAAqvYxEQec0RH3nwDAT8Lc0gECAAAAAAAFIAAAACACAAAFACwAAAEAAAEAAACt9jERB5zREfefAMBPwtzSAQIAAAAAAAUgAAAAIAIAAAUAOAAAAQAAAQAAAKr2MREHnNER958AwE/C3NIBBQAAAAAABRUAAADHNTpCjmt0hFWhrsbyAQAABQA4AAABAAABAAAAqvYxEQec0RH3nwDAT8Lc0gEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxmAEAAAFADgAAAEAAAEAAACt9jERB5zREfefAMBPwtzSAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GYAQAAA==",
+  "dns_name": "lab.local",
+  "netbios": "LAB",
+  "machine_account_quota": 0,
+  "min_pwd_length": 14,
+  "pwd_history_length": 24,
+  "lockout_threshold": 10,
+  "pwd_properties": 1,
+  "max_pwd_age": -31104000000000,
+  "lockout_duration": -18000000000,
+  "gplink": "[LDAP://cn={31B2F340-016D-11D2-945F-00C04FB984F9},cn=policies,cn=system,DC=lab,DC=local;0][LDAP://cn={E4E4E4E4-0000-4000-8000-000000000004},cn=policies,cn=system,DC=lab,DC=local;2]",
+  "functional_level": 7
+ },
+ "users": [
+  {
+   "dn": "CN=Administrator,CN=Users,DC=lab,DC=local",
+   "sid": "S-1-5-21-1111111111-2222222222-3333333333-500",
+   "when_created": "2022-10-12T09:00:00Z",
+   "sam": "Administrator",
+   "uac": 512,
+   "admin_count": 1,
+   "primary_group_id": 513,
+   "pwd_last_set": "2026-10-21T09:00:00Z",
+   "last_logon": "2026-11-18T09:00:00Z",
+   "upn": "Administrator@lab.local"
+  },
+  {
+   "dn": "CN=krbtgt,CN=Users,DC=lab,DC=local",
+   "sid": "S-1-5-21-1111111111-2222222222-3333333333-502",
+   "when_created": "2022-10-12T09:00:00Z",
+   "sam": "krbtgt",
+   "uac": 514,
+   "primary_group_id": 513,
+   "pwd_last_set": "2026-07-23T09:00:00Z",
+   "upn": "krbtgt@lab.local"
+  },
+  {
+   "dn": "CN=adm.dupont,OU=Admins,DC=lab,DC=local",
+   "sid": "S-1-5-21-1111111111-2222222222-3333333333-1101",
+   "when_created": "2022-10-12T09:00:00Z",
+   "sam": "adm.dupont",
+   "uac": 512,
+   "admin_count": 1,
+   "primary_group_id": 513,
+   "pwd_last_set": "2026-09-21T09:00:00Z",
+   "last_logon": "2026-11-18T09:00:00Z",
+   "upn": "adm.dupont@lab.local"
+  },
+  {
+   "dn": "CN=old.admin,OU=Admins,DC=lab,DC=local",
+   "sid": "S-1-5-21-1111111111-2222222222-3333333333-1102",
+   "when_created": "2022-10-12T09:00:00Z",
+   "sam": "old.admin",
+   "uac": 512,
+   "admin_count": 1,
+   "primary_group_id": 513,
+   "pwd_last_set": "2026-09-21T09:00:00Z",
+   "last_logon": "2026-11-15T09:00:00Z",
+   "upn": "old.admin@lab.local"
+  },
+  {
+   "dn": "CN=svc_sql,OU=Services,DC=lab,DC=local",
+   "sid": "S-1-5-21-1111111111-2222222222-3333333333-1103",
+   "when_created": "2022-10-12T09:00:00Z",
+   "sam": "svc_sql",
+   "uac": 512,
+   "primary_group_id": 513,
+   "pwd_last_set": "2026-05-04T09:00:00Z",
+   "last_logon": "2026-11-18T09:00:00Z",
+   "upn": "svc_sql@lab.local"
+  },
+  {
+   "dn": "CN=svc_web,OU=Services,DC=lab,DC=local",
+   "sid": "S-1-5-21-1111111111-2222222222-3333333333-1104",
+   "when_created": "2022-10-12T09:00:00Z",
+   "sam": "svc_web",
+   "uac": 512,
+   "primary_group_id": 513,
+   "pwd_last_set": "2026-09-21T09:00:00Z",
+   "last_logon": "2026-11-18T09:00:00Z",
+   "upn": "svc_web@lab.local"
+  },
+  {
+   "dn": "CN=Jean Martin,OU=Utilisateurs,DC=lab,DC=local",
+   "sid": "S-1-5-21-1111111111-2222222222-3333333333-1105",
+   "when_created": "2022-10-12T09:00:00Z",
+   "sam": "j.martin",
+   "uac": 512,
+   "primary_group_id": 513,
+   "pwd_last_set": "2026-09-21T09:00:00Z",
+   "last_logon": "2026-11-18T09:00:00Z",
+   "upn": "j.martin@lab.local"
+  },
+  {
+   "dn": "CN=test.user,OU=Utilisateurs,DC=lab,DC=local",
+   "sid": "S-1-5-21-1111111111-2222222222-3333333333-1106",
+   "when_created": "2022-10-12T09:00:00Z",
+   "sam": "test.user",
+   "uac": 512,
+   "primary_group_id": 513,
+   "pwd_last_set": "2026-09-21T09:00:00Z",
+   "last_logon": "2026-11-18T09:00:00Z",
+   "upn": "test.user@lab.local"
+  },
+  {
+   "dn": "CN=migr.user,OU=Utilisateurs,DC=lab,DC=local",
+   "sid": "S-1-5-21-1111111111-2222222222-3333333333-1107",
+   "when_created": "2022-10-12T09:00:00Z",
+   "sam": "migr.user",
+   "uac": 512,
+   "primary_group_id": 513,
+   "pwd_last_set": "2026-09-21T09:00:00Z",
+   "last_logon": "2026-11-18T09:00:00Z",
+   "upn": "migr.user@lab.local"
+  },
+  {
+   "dn": "CN=disabled.admin,OU=Utilisateurs,DC=lab,DC=local",
+   "sid": "S-1-5-21-1111111111-2222222222-3333333333-1108",
+   "when_created": "2022-10-12T09:00:00Z",
+   "sam": "disabled.admin",
+   "uac": 514,
+   "primary_group_id": 513,
+   "pwd_last_set": "2026-09-21T09:00:00Z",
+   "last_logon": "2025-10-16T09:00:00Z",
+   "upn": "disabled.admin@lab.local"
+  },
+  {
+   "dn": "CN=Helene Durand,OU=Utilisateurs,DC=lab,DC=local",
+   "sid": "S-1-5-21-1111111111-2222222222-3333333333-1109",
+   "when_created": "2022-10-12T09:00:00Z",
+   "sam": "h.durand",
+   "uac": 512,
+   "primary_group_id": 513,
+   "pwd_last_set": "2026-09-21T09:00:00Z",
+   "last_logon": "2026-11-18T09:00:00Z",
+   "upn": "h.durand@lab.local"
+  },
+  {
+   "dn": "CN=MSOL_1a2b3c4d5e6f,CN=Users,DC=lab,DC=local",
+   "sid": "S-1-5-21-1111111111-2222222222-3333333333-1120",
+   "when_created": "2022-10-12T09:00:00Z",
+   "sam": "MSOL_1a2b3c4d5e6f",
+   "uac": 66048,
+   "primary_group_id": 513,
+   "pwd_last_set": "2026-10-21T09:00:00Z",
+   "last_logon": "2026-11-18T09:00:00Z",
+   "description": "Account created by Microsoft Azure Active Directory Connect with installation identifier 1a2b3c4d5e6f running on computer AADC01 configured to synchronize to tenant labtenant.onmicrosoft.com.",
+   "upn": "MSOL_1a2b3c4d5e6f@lab.local"
+  },
+  {
+   "dn": "CN=backup_sync,OU=Services,DC=lab,DC=local",
+   "sid": "S-1-5-21-1111111111-2222222222-3333333333-1130",
+   "when_created": "2022-10-12T09:00:00Z",
+   "sam": "backup_sync",
+   "uac": 512,
+   "primary_group_id": 513,
+   "pwd_last_set": "2026-09-21T09:00:00Z",
+   "last_logon": "2026-11-18T09:00:00Z",
+   "upn": "backup_sync@lab.local"
+  },
+  {
+   "dn": "CN=Guest,CN=Users,DC=lab,DC=local",
+   "sid": "S-1-5-21-1111111111-2222222222-3333333333-501",
+   "when_created": "2022-10-12T09:00:00Z",
+   "sam": "Guest",
+   "uac": 66082,
+   "primary_group_id": 513,
+   "pwd_last_set": "2026-09-21T09:00:00Z",
+   "upn": "Guest@lab.local"
+  }
+ ],
+ "computers": [
+  {
+   "dn": "CN=DC1,OU=Domain Controllers,DC=lab,DC=local",
+   "sid": "S-1-5-21-1111111111-2222222222-3333333333-1000",
+   "when_created": "2024-02-24T09:00:00Z",
+   "sam": "DC1$",
+   "uac": 532480,
+   "primary_group_id": 516,
+   "pwd_last_set": "2026-11-10T09:00:00Z",
+   "last_logon": "2026-11-17T09:00:00Z",
+   "spns": [
+    "ldap/dc1.lab.local",
+    "HOST/dc1.lab.local"
+   ],
+   "dns_host_name": "dc1.lab.local",
+   "os": "Windows Server 2019 Standard"
+  },
+  {
+   "dn": "CN=SRV-ERP,OU=Serveurs,DC=lab,DC=local",
+   "sid": "S-1-5-21-1111111111-2222222222-3333333333-1200",
+   "when_created": "2024-02-24T09:00:00Z",
+   "sam": "SRV-ERP$",
+   "uac": 4096,
+   "primary_group_id": 515,
+   "pwd_last_set": "2026-11-10T09:00:00Z",
+   "last_logon": "2026-11-17T09:00:00Z",
+   "dns_host_name": "srv-erp.lab.local",
+   "os": "Windows Server 2022 Standard",
+   "laps_windows": true,
+   "laps_expiry": "2026-12-10T09:00:00Z"
+  },
+  {
+   "dn": "CN=SRV-WEB,OU=Serveurs,DC=lab,DC=local",
+   "sid": "S-1-5-21-1111111111-2222222222-3333333333-1201",
+   "when_created": "2024-02-24T09:00:00Z",
+   "sam": "SRV-WEB$",
+   "uac": 4096,
+   "primary_group_id": 515,
+   "pwd_last_set": "2026-11-10T09:00:00Z",
+   "last_logon": "2026-11-17T09:00:00Z",
+   "allowed_to_delegate_to": [
+    "MSSQLSvc/srv-erp.lab.local:1433"
+   ],
+   "dns_host_name": "srv-web.lab.local",
+   "os": "Windows Server 2022 Standard",
+   "laps_windows": true,
+   "laps_expiry": "2026-12-10T09:00:00Z"
+  },
+  {
+   "dn": "CN=AADC01,OU=Serveurs,DC=lab,DC=local",
+   "sid": "S-1-5-21-1111111111-2222222222-3333333333-1202",
+   "when_created": "2024-02-24T09:00:00Z",
+   "sam": "AADC01$",
+   "uac": 4096,
+   "primary_group_id": 515,
+   "pwd_last_set": "2026-11-10T09:00:00Z",
+   "last_logon": "2026-11-17T09:00:00Z",
+   "dns_host_name": "aadc01.lab.local",
+   "os": "Windows Server 2022 Standard",
+   "laps_windows": true,
+   "laps_expiry": "2026-12-10T09:00:00Z"
+  },
+  {
+   "dn": "CN=PC-001,OU=Postes,DC=lab,DC=local",
+   "sid": "S-1-5-21-1111111111-2222222222-3333333333-1300",
+   "when_created": "2024-02-24T09:00:00Z",
+   "sam": "PC-001$",
+   "uac": 4096,
+   "primary_group_id": 515,
+   "pwd_last_set": "2026-11-10T09:00:00Z",
+   "last_logon": "2026-11-17T09:00:00Z",
+   "dns_host_name": "pc-001.lab.local",
+   "os": "Windows 11 Entreprise",
+   "laps_legacy": true,
+   "laps_expiry": "2026-12-10T09:00:00Z"
+  },
+  {
+   "dn": "CN=PC-OLD,OU=Postes,DC=lab,DC=local",
+   "sid": "S-1-5-21-1111111111-2222222222-3333333333-1301",
+   "when_created": "2024-02-24T09:00:00Z",
+   "sam": "PC-OLD$",
+   "uac": 4096,
+   "primary_group_id": 515,
+   "pwd_last_set": "2026-11-10T09:00:00Z",
+   "last_logon": "2026-11-17T09:00:00Z",
+   "dns_host_name": "pc-old.lab.local",
+   "os": "Windows 11 Entreprise",
+   "laps_windows": true,
+   "laps_expiry": "2026-12-10T09:00:00Z"
+  },
+  {
+   "dn": "CN=AZUREADSSOACC,CN=Computers,DC=lab,DC=local",
+   "sid": "S-1-5-21-1111111111-2222222222-3333333333-1400",
+   "when_created": "2024-02-24T09:00:00Z",
+   "sd": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAADHNTpCjmt0hFWhrsYAAgAAAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GAAIAAAQAkAAFAAAAAAAUAP8BDwABAQAAAAAABRIAAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgACAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgcCAAAAABgAvwEOAAECAAAAAAAFIAAAACACAAAAABQAlAACAAEBAAAAAAAFCwAAAA==",
+   "sam": "AZUREADSSOACC$",
+   "uac": 4096,
+   "primary_group_id": 515,
+   "pwd_last_set": "2026-11-08T09:00:00Z",
+   "description": "Seamless SSO",
+   "dns_host_name": "azureadssoacc.lab.local"
+  }
+ ],
+ "groups": [
+  {
+   "dn": "CN=Domain Admins,CN=Users,DC=lab,DC=local",
+   "sid": "S-1-5-21-1111111111-2222222222-3333333333-512",
+   "sd": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAADHNTpCjmt0hFWhrsYAAgAAAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GAAIAAAQAkAAFAAAAAAAUAP8BDwABAQAAAAAABRIAAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgACAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgcCAAAAABgAvwEOAAECAAAAAAAFIAAAACACAAAAABQAlAACAAEBAAAAAAAFCwAAAA==",
+   "sam": "Domain Admins",
+   "group_type": -2147483646,
+   "admin_count": 1,
+   "members": [
+    "CN=Administrator,CN=Users,DC=lab,DC=local",
+    "CN=adm.dupont,OU=Admins,DC=lab,DC=local",
+    "CN=old.admin,OU=Admins,DC=lab,DC=local"
+   ]
+  },
+  {
+   "dn": "CN=Enterprise Admins,CN=Users,DC=lab,DC=local",
+   "sid": "S-1-5-21-1111111111-2222222222-3333333333-519",
+   "sd": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAADHNTpCjmt0hFWhrsYAAgAAAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GAAIAAAQAkAAFAAAAAAAUAP8BDwABAQAAAAAABRIAAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgACAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgcCAAAAABgAvwEOAAECAAAAAAAFIAAAACACAAAAABQAlAACAAEBAAAAAAAFCwAAAA==",
+   "sam": "Enterprise Admins",
+   "group_type": -2147483646,
+   "admin_count": 1,
+   "members": [
+    "CN=Administrator,CN=Users,DC=lab,DC=local"
+   ]
+  },
+  {
+   "dn": "CN=Schema Admins,CN=Users,DC=lab,DC=local",
+   "sid": "S-1-5-21-1111111111-2222222222-3333333333-518",
+   "sd": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAADHNTpCjmt0hFWhrsYAAgAAAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GAAIAAAQAkAAFAAAAAAAUAP8BDwABAQAAAAAABRIAAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgACAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgcCAAAAABgAvwEOAAECAAAAAAAFIAAAACACAAAAABQAlAACAAEBAAAAAAAFCwAAAA==",
+   "sam": "Schema Admins",
+   "group_type": -2147483646,
+   "admin_count": 1
+  },
+  {
+   "dn": "CN=Domain Users,CN=Users,DC=lab,DC=local",
+   "sid": "S-1-5-21-1111111111-2222222222-3333333333-513",
+   "sd": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAADHNTpCjmt0hFWhrsYAAgAAAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GAAIAAAQAkAAFAAAAAAAUAP8BDwABAQAAAAAABRIAAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgACAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgcCAAAAABgAvwEOAAECAAAAAAAFIAAAACACAAAAABQAlAACAAEBAAAAAAAFCwAAAA==",
+   "sam": "Domain Users",
+   "group_type": -2147483646
+  },
+  {
+   "dn": "CN=Domain Computers,CN=Users,DC=lab,DC=local",
+   "sid": "S-1-5-21-1111111111-2222222222-3333333333-515",
+   "sd": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAADHNTpCjmt0hFWhrsYAAgAAAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GAAIAAAQAkAAFAAAAAAAUAP8BDwABAQAAAAAABRIAAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgACAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgcCAAAAABgAvwEOAAECAAAAAAAFIAAAACACAAAAABQAlAACAAEBAAAAAAAFCwAAAA==",
+   "sam": "Domain Computers",
+   "group_type": -2147483646
+  },
+  {
+   "dn": "CN=Domain Controllers,CN=Users,DC=lab,DC=local",
+   "sid": "S-1-5-21-1111111111-2222222222-3333333333-516",
+   "sd": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAADHNTpCjmt0hFWhrsYAAgAAAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GAAIAAAQAkAAFAAAAAAAUAP8BDwABAQAAAAAABRIAAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgACAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgcCAAAAABgAvwEOAAECAAAAAAAFIAAAACACAAAAABQAlAACAAEBAAAAAAAFCwAAAA==",
+   "sam": "Domain Controllers",
+   "group_type": -2147483646
+  },
+  {
+   "dn": "CN=Group Policy Creator Owners,CN=Users,DC=lab,DC=local",
+   "sid": "S-1-5-21-1111111111-2222222222-3333333333-520",
+   "sd": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAADHNTpCjmt0hFWhrsYAAgAAAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GAAIAAAQAkAAFAAAAAAAUAP8BDwABAQAAAAAABRIAAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgACAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgcCAAAAABgAvwEOAAECAAAAAAAFIAAAACACAAAAABQAlAACAAEBAAAAAAAFCwAAAA==",
+   "sam": "Group Policy Creator Owners",
+   "group_type": -2147483646,
+   "members": [
+    "CN=Administrator,CN=Users,DC=lab,DC=local"
+   ]
+  },
+  {
+   "dn": "CN=Protected Users,CN=Users,DC=lab,DC=local",
+   "sid": "S-1-5-21-1111111111-2222222222-3333333333-525",
+   "sd": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAADHNTpCjmt0hFWhrsYAAgAAAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GAAIAAAQAkAAFAAAAAAAUAP8BDwABAQAAAAAABRIAAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgACAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgcCAAAAABgAvwEOAAECAAAAAAAFIAAAACACAAAAABQAlAACAAEBAAAAAAAFCwAAAA==",
+   "sam": "Protected Users",
+   "group_type": -2147483646,
+   "members": [
+    "CN=Jean Martin,OU=Utilisateurs,DC=lab,DC=local",
+    "CN=adm.dupont,OU=Admins,DC=lab,DC=local",
+    "CN=old.admin,OU=Admins,DC=lab,DC=local"
+   ]
+  },
+  {
+   "dn": "CN=DnsAdmins,CN=Users,DC=lab,DC=local",
+   "sid": "S-1-5-21-1111111111-2222222222-3333333333-1110",
+   "sd": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAADHNTpCjmt0hFWhrsYAAgAAAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GAAIAAAQAkAAFAAAAAAAUAP8BDwABAQAAAAAABRIAAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgACAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgcCAAAAABgAvwEOAAECAAAAAAAFIAAAACACAAAAABQAlAACAAEBAAAAAAAFCwAAAA==",
+   "sam": "DnsAdmins",
+   "group_type": -2147483646
+  },
+  {
+   "dn": "CN=Administrators,CN=Builtin,DC=lab,DC=local",
+   "sid": "S-1-5-32-544",
+   "sd": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAADHNTpCjmt0hFWhrsYAAgAAAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GAAIAAAQAkAAFAAAAAAAUAP8BDwABAQAAAAAABRIAAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgACAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgcCAAAAABgAvwEOAAECAAAAAAAFIAAAACACAAAAABQAlAACAAEBAAAAAAAFCwAAAA==",
+   "sam": "Administrators",
+   "group_type": -2147483646,
+   "admin_count": 1,
+   "members": [
+    "CN=Domain Admins,CN=Users,DC=lab,DC=local",
+    "CN=Enterprise Admins,CN=Users,DC=lab,DC=local",
+    "CN=Administrator,CN=Users,DC=lab,DC=local"
+   ]
+  },
+  {
+   "dn": "CN=Account Operators,CN=Builtin,DC=lab,DC=local",
+   "sid": "S-1-5-32-548",
+   "sd": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAADHNTpCjmt0hFWhrsYAAgAAAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GAAIAAAQAkAAFAAAAAAAUAP8BDwABAQAAAAAABRIAAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgACAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgcCAAAAABgAvwEOAAECAAAAAAAFIAAAACACAAAAABQAlAACAAEBAAAAAAAFCwAAAA==",
+   "sam": "Account Operators",
+   "group_type": -2147483646
+  },
+  {
+   "dn": "CN=Backup Operators,CN=Builtin,DC=lab,DC=local",
+   "sid": "S-1-5-32-551",
+   "sd": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAADHNTpCjmt0hFWhrsYAAgAAAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GAAIAAAQAkAAFAAAAAAAUAP8BDwABAQAAAAAABRIAAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgACAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgcCAAAAABgAvwEOAAECAAAAAAAFIAAAACACAAAAABQAlAACAAEBAAAAAAAFCwAAAA==",
+   "sam": "Backup Operators",
+   "group_type": -2147483646
+  },
+  {
+   "dn": "CN=Server Operators,CN=Builtin,DC=lab,DC=local",
+   "sid": "S-1-5-32-549",
+   "sd": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAADHNTpCjmt0hFWhrsYAAgAAAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GAAIAAAQAkAAFAAAAAAAUAP8BDwABAQAAAAAABRIAAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgACAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgcCAAAAABgAvwEOAAECAAAAAAAFIAAAACACAAAAABQAlAACAAEBAAAAAAAFCwAAAA==",
+   "sam": "Server Operators",
+   "group_type": -2147483646
+  },
+  {
+   "dn": "CN=Print Operators,CN=Builtin,DC=lab,DC=local",
+   "sid": "S-1-5-32-550",
+   "sd": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAADHNTpCjmt0hFWhrsYAAgAAAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GAAIAAAQAkAAFAAAAAAAUAP8BDwABAQAAAAAABRIAAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgACAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgcCAAAAABgAvwEOAAECAAAAAAAFIAAAACACAAAAABQAlAACAAEBAAAAAAAFCwAAAA==",
+   "sam": "Print Operators",
+   "group_type": -2147483646
+  },
+  {
+   "dn": "CN=Pre-Windows 2000 Compatible Access,CN=Builtin,DC=lab,DC=local",
+   "sid": "S-1-5-32-554",
+   "sd": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAADHNTpCjmt0hFWhrsYAAgAAAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GAAIAAAQAkAAFAAAAAAAUAP8BDwABAQAAAAAABRIAAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgACAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgcCAAAAABgAvwEOAAECAAAAAAAFIAAAACACAAAAABQAlAACAAEBAAAAAAAFCwAAAA==",
+   "sam": "Pre-Windows 2000 Compatible Access",
+   "group_type": -2147483646,
+   "members": [
+    "CN=S-1-5-11,CN=ForeignSecurityPrincipals,DC=lab,DC=local"
+   ]
+  },
+  {
+   "dn": "CN=Helpdesk,OU=Utilisateurs,DC=lab,DC=local",
+   "sid": "S-1-5-21-1111111111-2222222222-3333333333-1111",
+   "sd": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAADHNTpCjmt0hFWhrsYAAgAAAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GAAIAAAQAkAAFAAAAAAAUAP8BDwABAQAAAAAABRIAAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgACAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgcCAAAAABgAvwEOAAECAAAAAAAFIAAAACACAAAAABQAlAACAAEBAAAAAAAFCwAAAA==",
+   "sam": "Helpdesk",
+   "group_type": -2147483646,
+   "members": [
+    "CN=Helene Durand,OU=Utilisateurs,DC=lab,DC=local"
+   ]
+  },
+  {
+   "dn": "CN=Compta,OU=Utilisateurs,DC=lab,DC=local",
+   "sid": "S-1-5-21-1111111111-2222222222-3333333333-1112",
+   "sd": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAADHNTpCjmt0hFWhrsYAAgAAAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GAAIAAAQAkAAFAAAAAAAUAP8BDwABAQAAAAAABRIAAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgACAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgcCAAAAABgAvwEOAAECAAAAAAAFIAAAACACAAAAABQAlAACAAEBAAAAAAAFCwAAAA==",
+   "sam": "Compta",
+   "group_type": -2147483646
+  },
+  {
+   "dn": "CN=SQL Admins,OU=Admins,DC=lab,DC=local",
+   "sid": "S-1-5-21-1111111111-2222222222-3333333333-1113",
+   "sd": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAADHNTpCjmt0hFWhrsYAAgAAAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GAAIAAAQAkAAFAAAAAAAUAP8BDwABAQAAAAAABRIAAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgACAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgcCAAAAABgAvwEOAAECAAAAAAAFIAAAACACAAAAABQAlAACAAEBAAAAAAAFCwAAAA==",
+   "sam": "SQL Admins",
+   "group_type": -2147483646,
+   "members": [
+    "CN=svc_sql,OU=Services,DC=lab,DC=local"
+   ]
+  }
+ ],
+ "ous": [
+  {
+   "dn": "OU=Domain Controllers,DC=lab,DC=local",
+   "sd": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAADHNTpCjmt0hFWhrsYAAgAAAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GAAIAAAQAkAAFAAAAAAAUAP8BDwABAQAAAAAABRIAAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgACAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgcCAAAAABgAvwEOAAECAAAAAAAFIAAAACACAAAAABQAlAACAAEBAAAAAAAFCwAAAA==",
+   "name": "Domain Controllers",
+   "gplink": "[LDAP://cn={6AC1786C-016F-11D2-945F-00C04FB984F9},cn=policies,cn=system,DC=lab,DC=local;0]"
+  },
+  {
+   "dn": "OU=Admins,DC=lab,DC=local",
+   "sd": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAADHNTpCjmt0hFWhrsYAAgAAAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GAAIAAAQAkAAFAAAAAAAUAP8BDwABAQAAAAAABRIAAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgACAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgcCAAAAABgAvwEOAAECAAAAAAAFIAAAACACAAAAABQAlAACAAEBAAAAAAAFCwAAAA==",
+   "name": "Admins",
+   "gplink": "[LDAP://cn={D3D3D3D3-0000-4000-8000-000000000003},cn=policies,cn=system,DC=lab,DC=local;0]"
+  },
+  {
+   "dn": "OU=Serveurs,DC=lab,DC=local",
+   "sd": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAADHNTpCjmt0hFWhrsYAAgAAAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GAAIAAAQAkAAFAAAAAAAUAP8BDwABAQAAAAAABRIAAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgACAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgcCAAAAABgAvwEOAAECAAAAAAAFIAAAACACAAAAABQAlAACAAEBAAAAAAAFCwAAAA==",
+   "name": "Serveurs",
+   "gplink": "[LDAP://cn={B1B1B1B1-0000-4000-8000-000000000001},cn=policies,cn=system,DC=lab,DC=local;0]"
+  },
+  {
+   "dn": "OU=Postes,DC=lab,DC=local",
+   "sd": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAADHNTpCjmt0hFWhrsYAAgAAAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GAAIAAAQAkAAFAAAAAAAUAP8BDwABAQAAAAAABRIAAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgACAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgcCAAAAABgAvwEOAAECAAAAAAAFIAAAACACAAAAABQAlAACAAEBAAAAAAAFCwAAAA==",
+   "name": "Postes",
+   "gplink": "[LDAP://cn={A6A6A6A6-0000-4000-8000-000000000006},cn=policies,cn=system,DC=lab,DC=local;0][LDAP://cn={C2C2C2C2-0000-4000-8000-000000000002},cn=policies,cn=system,DC=lab,DC=local;0]",
+   "gpoptions": 1
+  },
+  {
+   "dn": "OU=Services,DC=lab,DC=local",
+   "sd": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAADHNTpCjmt0hFWhrsYAAgAAAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GAAIAAAQAkAAFAAAAAAAUAP8BDwABAQAAAAAABRIAAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgACAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgcCAAAAABgAvwEOAAECAAAAAAAFIAAAACACAAAAABQAlAACAAEBAAAAAAAFCwAAAA==",
+   "name": "Services"
+  },
+  {
+   "dn": "OU=Utilisateurs,DC=lab,DC=local",
+   "sd": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAADHNTpCjmt0hFWhrsYAAgAAAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GAAIAAAQAkAAFAAAAAAAUAP8BDwABAQAAAAAABRIAAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgACAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgcCAAAAABgAvwEOAAECAAAAAAAFIAAAACACAAAAABQAlAACAAEBAAAAAAAFCwAAAA==",
+   "name": "Utilisateurs"
+  }
+ ],
+ "gpos": [
+  {
+   "dn": "CN={31B2F340-016D-11D2-945F-00C04FB984F9},CN=Policies,CN=System,DC=lab,DC=local",
+   "when_created": "2024-09-11T09:00:00Z",
+   "when_changed": "2026-10-11T09:00:00Z",
+   "sd": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAADHNTpCjmt0hFWhrsYAAgAAAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GAAIAAAQAtAAGAAAAAAAUAP8BDwABAQAAAAAABRIAAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgACAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgcCAAAAABQAlAACAAEBAAAAAAAFCQAAAAAAFACUAAIAAQEAAAAAAAULAAAABQAoAAABAAABAAAAj/2s7bP/0RG0HQCgyWj5OQEBAAAAAAAFCwAAAA==",
+   "guid": "{31B2F340-016D-11D2-945F-00C04FB984F9}",
+   "display_name": "Default Domain Policy",
+   "file_sys_path": "\\\\lab.local\\SysVol\\lab.local\\Policies\\{31B2F340-016D-11D2-945F-00C04FB984F9}",
+   "version_number": 3,
+   "flags": 0,
+   "gpt": {
+    "readable": true,
+    "version": 3,
+    "settings": [
+     {
+      "scope": "machine",
+      "source": "gpttmpl",
+      "kind": "system_access",
+      "key": "System Access",
+      "name": "MinimumPasswordAge",
+      "value": "1",
+      "file": "Machine/Microsoft/Windows NT/SecEdit/GptTmpl.inf"
+     },
+     {
+      "scope": "machine",
+      "source": "gpttmpl",
+      "kind": "system_access",
+      "key": "System Access",
+      "name": "MaximumPasswordAge",
+      "value": "360",
+      "file": "Machine/Microsoft/Windows NT/SecEdit/GptTmpl.inf"
+     },
+     {
+      "scope": "machine",
+      "source": "gpttmpl",
+      "kind": "system_access",
+      "key": "System Access",
+      "name": "MinimumPasswordLength",
+      "value": "14",
+      "file": "Machine/Microsoft/Windows NT/SecEdit/GptTmpl.inf"
+     },
+     {
+      "scope": "machine",
+      "source": "gpttmpl",
+      "kind": "system_access",
+      "key": "System Access",
+      "name": "PasswordComplexity",
+      "value": "1",
+      "file": "Machine/Microsoft/Windows NT/SecEdit/GptTmpl.inf"
+     },
+     {
+      "scope": "machine",
+      "source": "gpttmpl",
+      "kind": "system_access",
+      "key": "System Access",
+      "name": "PasswordHistorySize",
+      "value": "24",
+      "file": "Machine/Microsoft/Windows NT/SecEdit/GptTmpl.inf"
+     },
+     {
+      "scope": "machine",
+      "source": "gpttmpl",
+      "kind": "system_access",
+      "key": "System Access",
+      "name": "LockoutBadCount",
+      "value": "10",
+      "file": "Machine/Microsoft/Windows NT/SecEdit/GptTmpl.inf"
+     },
+     {
+      "scope": "machine",
+      "source": "gpttmpl",
+      "kind": "system_access",
+      "key": "System Access",
+      "name": "ResetLockoutCount",
+      "value": "30",
+      "file": "Machine/Microsoft/Windows NT/SecEdit/GptTmpl.inf"
+     },
+     {
+      "scope": "machine",
+      "source": "gpttmpl",
+      "kind": "system_access",
+      "key": "System Access",
+      "name": "LockoutDuration",
+      "value": "30",
+      "file": "Machine/Microsoft/Windows NT/SecEdit/GptTmpl.inf"
+     },
+     {
+      "scope": "machine",
+      "source": "gpttmpl",
+      "kind": "system_access",
+      "key": "System Access",
+      "name": "ClearTextPassword",
+      "value": "0",
+      "file": "Machine/Microsoft/Windows NT/SecEdit/GptTmpl.inf"
+     },
+     {
+      "scope": "machine",
+      "source": "gpttmpl",
+      "kind": "kerberos",
+      "key": "Kerberos Policy",
+      "name": "MaxTicketAge",
+      "value": "10",
+      "file": "Machine/Microsoft/Windows NT/SecEdit/GptTmpl.inf"
+     }
+    ],
+    "files": 2
+   }
+  },
+  {
+   "dn": "CN={6AC1786C-016F-11D2-945F-00C04FB984F9},CN=Policies,CN=System,DC=lab,DC=local",
+   "when_created": "2024-09-11T09:00:00Z",
+   "when_changed": "2026-10-11T09:00:00Z",
+   "sd": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAADHNTpCjmt0hFWhrsYAAgAAAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GAAIAAAQAtAAGAAAAAAAUAP8BDwABAQAAAAAABRIAAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgACAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgcCAAAAABQAlAACAAEBAAAAAAAFCQAAAAAAFACUAAIAAQEAAAAAAAULAAAABQAoAAABAAABAAAAj/2s7bP/0RG0HQCgyWj5OQEBAAAAAAAFCwAAAA==",
+   "guid": "{6AC1786C-016F-11D2-945F-00C04FB984F9}",
+   "display_name": "Default Domain Controllers Policy",
+   "file_sys_path": "\\\\lab.local\\SysVol\\lab.local\\Policies\\{6AC1786C-016F-11D2-945F-00C04FB984F9}",
+   "version_number": 5,
+   "flags": 0,
+   "gpt": {
+    "readable": true,
+    "version": 5,
+    "settings": [
+     {
+      "scope": "machine",
+      "source": "gpttmpl",
+      "kind": "registry",
+      "key": "System\\CurrentControlSet\\Services\\NTDS\\Parameters",
+      "name": "LDAPServerIntegrity",
+      "type": "REG_DWORD",
+      "value": "2",
+      "file": "Machine/Microsoft/Windows NT/SecEdit/GptTmpl.inf"
+     },
+     {
+      "scope": "machine",
+      "source": "gpttmpl",
+      "kind": "registry",
+      "key": "System\\CurrentControlSet\\Services\\LanManServer\\Parameters",
+      "name": "RequireSecuritySignature",
+      "type": "REG_DWORD",
+      "value": "1",
+      "file": "Machine/Microsoft/Windows NT/SecEdit/GptTmpl.inf"
+     },
+     {
+      "scope": "machine",
+      "source": "gpttmpl",
+      "kind": "registry",
+      "key": "System\\CurrentControlSet\\Control\\Lsa",
+      "name": "LmCompatibilityLevel",
+      "type": "REG_DWORD",
+      "value": "5",
+      "file": "Machine/Microsoft/Windows NT/SecEdit/GptTmpl.inf"
+     }
+    ],
+    "privileges": {
+     "SeBackupPrivilege": [
+      "*S-1-5-32-544",
+      "*S-1-5-32-551"
+     ],
+     "SeDebugPrivilege": [
+      "*S-1-5-32-544"
+     ],
+     "SeMachineAccountPrivilege": [
+      "*S-1-5-11"
+     ]
+    },
+    "files": 2
+   }
+  },
+  {
+   "dn": "CN={B1B1B1B1-0000-4000-8000-000000000001},CN=Policies,CN=System,DC=lab,DC=local",
+   "when_created": "2024-09-11T09:00:00Z",
+   "when_changed": "2026-10-11T09:00:00Z",
+   "sd": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAADHNTpCjmt0hFWhrsYAAgAAAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GAAIAAAQAtAAGAAAAAAAUAP8BDwABAQAAAAAABRIAAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgACAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgcCAAAAABQAlAACAAEBAAAAAAAFCQAAAAAAFACUAAIAAQEAAAAAAAULAAAABQAoAAABAAABAAAAj/2s7bP/0RG0HQCgyWj5OQEBAAAAAAAFCwAAAA==",
+   "guid": "{B1B1B1B1-0000-4000-8000-000000000001}",
+   "display_name": "Serveurs-Base",
+   "file_sys_path": "\\\\lab.local\\SysVol\\lab.local\\Policies\\{B1B1B1B1-0000-4000-8000-000000000001}",
+   "version_number": 65537,
+   "flags": 0,
+   "gpt": {
+    "readable": true,
+    "version": 65537,
+    "settings": [
+     {
+      "scope": "machine",
+      "source": "registry_pol",
+      "kind": "registry",
+      "key": "Software\\Policies\\Microsoft\\Windows NT\\DNSClient",
+      "name": "EnableMulticast",
+      "type": "REG_DWORD",
+      "value": "0",
+      "file": "Machine/Registry.pol"
+     },
+     {
+      "scope": "machine",
+      "source": "registry_pol",
+      "kind": "registry",
+      "key": "Software\\Policies\\Microsoft\\Windows\\PowerShell\\ScriptBlockLogging",
+      "name": "EnableScriptBlockLogging",
+      "type": "REG_DWORD",
+      "value": "1",
+      "file": "Machine/Registry.pol"
+     },
+     {
+      "scope": "machine",
+      "source": "registry_pol",
+      "kind": "registry",
+      "key": "SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\DomainProfile",
+      "name": "EnableFirewall",
+      "type": "REG_DWORD",
+      "value": "1",
+      "file": "Machine/Registry.pol"
+     }
+    ],
+    "scripts": [
+     {
+      "path": "lab.local/Policies/{B1B1B1B1-0000-4000-8000-000000000001}/Machine/Scripts/Startup/deploy.cmd",
+      "size": 83,
+      "sd": "AQAEgBQAAAAkAAAAAAAAAEAAAAABAgAAAAAABSAAAAAgAgAAAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GAAIAAAQASAADAAAAAAAUAP8BHwABAQAAAAAABRIAAAAAABgA/wEfAAECAAAAAAAFIAAAACACAAAAABQAqQASAAEBAAAAAAAFCwAAAA=="
+     }
+    ],
+    "files": 4
+   }
+  },
+  {
+   "dn": "CN={C2C2C2C2-0000-4000-8000-000000000002},CN=Policies,CN=System,DC=lab,DC=local",
+   "when_created": "2024-09-11T09:00:00Z",
+   "when_changed": "2026-10-11T09:00:00Z",
+   "sd": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAADHNTpCjmt0hFWhrsYAAgAAAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GAAIAAAQAtAAGAAAAAAAUAP8BDwABAQAAAAAABRIAAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgACAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgcCAAAAABQAlAACAAEBAAAAAAAFCQAAAAAAFACUAAIAAQEAAAAAAAULAAAABQAoAAABAAABAAAAj/2s7bP/0RG0HQCgyWj5OQEBAAAAAAAFCwAAAA==",
+   "guid": "{C2C2C2C2-0000-4000-8000-000000000002}",
+   "display_name": "Postes-Securite",
+   "file_sys_path": "\\\\lab.local\\SysVol\\lab.local\\Policies\\{C2C2C2C2-0000-4000-8000-000000000002}",
+   "version_number": 131074,
+   "flags": 0,
+   "gpt": {
+    "readable": true,
+    "version": 131074,
+    "settings": [
+     {
+      "scope": "machine",
+      "source": "gpp_registry",
+      "kind": "registry",
+      "key": "SYSTEM\\CurrentControlSet\\Control\\Lsa",
+      "name": "RunAsPPL",
+      "type": "REG_DWORD",
+      "value": "1",
+      "file": "Machine/Preferences/Registry/Registry.xml"
+     },
+     {
+      "scope": "machine",
+      "source": "registry_pol",
+      "kind": "registry",
+      "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\LAPS",
+      "name": "BackupDirectory",
+      "type": "REG_DWORD",
+      "value": "2",
+      "file": "Machine/Registry.pol"
+     },
+     {
+      "scope": "machine",
+      "source": "registry_pol",
+      "kind": "registry",
+      "key": "Software\\Policies\\Microsoft\\Windows\\Installer",
+      "name": "AlwaysInstallElevated",
+      "type": "REG_DWORD",
+      "value": "0",
+      "file": "Machine/Registry.pol"
+     },
+     {
+      "scope": "machine",
+      "source": "registry_pol",
+      "kind": "registry",
+      "key": "Software\\Policies\\Microsoft\\Windows NT\\DNSClient",
+      "name": "EnableMulticast",
+      "type": "REG_DWORD",
+      "value": "0",
+      "file": "Machine/Registry.pol"
+     }
+    ],
+    "files": 3
+   }
+  },
+  {
+   "dn": "CN={D3D3D3D3-0000-4000-8000-000000000003},CN=Policies,CN=System,DC=lab,DC=local",
+   "when_created": "2024-09-11T09:00:00Z",
+   "when_changed": "2026-10-11T09:00:00Z",
+   "sd": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAADHNTpCjmt0hFWhrsYAAgAAAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GAAIAAAQAtAAGAAAAAAAUAP8BDwABAQAAAAAABRIAAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgACAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgcCAAAAABQAlAACAAEBAAAAAAAFCQAAAAAAFACUAAIAAQEAAAAAAAULAAAABQAoAAABAAABAAAAj/2s7bP/0RG0HQCgyWj5OQEBAAAAAAAFCwAAAA==",
+   "guid": "{D3D3D3D3-0000-4000-8000-000000000003}",
+   "display_name": "Admins-Workstations",
+   "file_sys_path": "\\\\lab.local\\SysVol\\lab.local\\Policies\\{D3D3D3D3-0000-4000-8000-000000000003}",
+   "version_number": 2,
+   "flags": 0,
+   "gpt": {
+    "readable": true,
+    "version": 2,
+    "settings": [
+     {
+      "scope": "machine",
+      "source": "registry_pol",
+      "kind": "registry",
+      "key": "Software\\Policies\\Microsoft\\Windows\\System",
+      "name": "DisableLockScreenAppNotifications",
+      "type": "REG_DWORD",
+      "value": "1",
+      "file": "Machine/Registry.pol"
+     }
+    ],
+    "files": 2
+   }
+  },
+  {
+   "dn": "CN={E4E4E4E4-0000-4000-8000-000000000004},CN=Policies,CN=System,DC=lab,DC=local",
+   "when_created": "2024-09-11T09:00:00Z",
+   "when_changed": "2026-10-11T09:00:00Z",
+   "sd": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAADHNTpCjmt0hFWhrsYAAgAAAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GAAIAAAQAtAAGAAAAAAAUAP8BDwABAQAAAAAABRIAAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgACAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgcCAAAAABQAlAACAAEBAAAAAAAFCQAAAAAAFACUAAIAAQEAAAAAAAULAAAABQAoAAABAAABAAAAj/2s7bP/0RG0HQCgyWj5OQEBAAAAAAAFCwAAAA==",
+   "guid": "{E4E4E4E4-0000-4000-8000-000000000004}",
+   "display_name": "Securite-Globale",
+   "file_sys_path": "\\\\lab.local\\SysVol\\lab.local\\Policies\\{E4E4E4E4-0000-4000-8000-000000000004}",
+   "version_number": 7,
+   "flags": 1,
+   "gpt": {
+    "readable": true,
+    "version": 7,
+    "settings": [
+     {
+      "scope": "machine",
+      "source": "gpttmpl",
+      "kind": "system_access",
+      "key": "System Access",
+      "name": "EnableGuestAccount",
+      "value": "0",
+      "file": "Machine/Microsoft/Windows NT/SecEdit/GptTmpl.inf"
+     },
+     {
+      "scope": "machine",
+      "source": "gpttmpl",
+      "kind": "registry",
+      "key": "System\\CurrentControlSet\\Control\\Lsa",
+      "name": "NoLMHash",
+      "type": "REG_DWORD",
+      "value": "1",
+      "file": "Machine/Microsoft/Windows NT/SecEdit/GptTmpl.inf"
+     },
+     {
+      "scope": "machine",
+      "source": "gpttmpl",
+      "kind": "registry",
+      "key": "System\\CurrentControlSet\\Services\\LanManServer\\Parameters",
+      "name": "RequireSecuritySignature",
+      "type": "REG_DWORD",
+      "value": "1",
+      "file": "Machine/Microsoft/Windows NT/SecEdit/GptTmpl.inf"
+     },
+     {
+      "scope": "machine",
+      "source": "gpttmpl",
+      "kind": "registry",
+      "key": "System\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters",
+      "name": "RequireSecuritySignature",
+      "type": "REG_DWORD",
+      "value": "1",
+      "file": "Machine/Microsoft/Windows NT/SecEdit/GptTmpl.inf"
+     },
+     {
+      "scope": "machine",
+      "source": "gpttmpl",
+      "kind": "registry",
+      "key": "System\\CurrentControlSet\\Services\\LDAP",
+      "name": "LDAPClientIntegrity",
+      "type": "REG_DWORD",
+      "value": "1",
+      "file": "Machine/Microsoft/Windows NT/SecEdit/GptTmpl.inf"
+     },
+     {
+      "scope": "machine",
+      "source": "gpttmpl",
+      "kind": "registry",
+      "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+      "name": "EnableLUA",
+      "type": "REG_DWORD",
+      "value": "1",
+      "file": "Machine/Microsoft/Windows NT/SecEdit/GptTmpl.inf"
+     },
+     {
+      "scope": "machine",
+      "source": "gpttmpl",
+      "kind": "service",
+      "key": "Service General Setting",
+      "name": "Spooler",
+      "value": "4",
+      "file": "Machine/Microsoft/Windows NT/SecEdit/GptTmpl.inf"
+     }
+    ],
+    "files": 2
+   }
+  },
+  {
+   "dn": "CN={A6A6A6A6-0000-4000-8000-000000000006},CN=Policies,CN=System,DC=lab,DC=local",
+   "when_created": "2024-09-11T09:00:00Z",
+   "when_changed": "2026-10-11T09:00:00Z",
+   "sd": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAADHNTpCjmt0hFWhrsYAAgAAAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GAAIAAAQA6AAHAAAAAAAUAP8BDwABAQAAAAAABRIAAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgACAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgcCAAAAABQAlAACAAEBAAAAAAAFCQAAAAAAFACUAAIAAQEAAAAAAAULAAAAAAAkAJQAAgABBQAAAAAABRUAAADHNTpCjmt0hFWhrsZYBAAABQA4AAABAAABAAAAj/2s7bP/0RG0HQCgyWj5OQEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxlgEAAA=",
+   "guid": "{A6A6A6A6-0000-4000-8000-000000000006}",
+   "display_name": "Postes-Compta",
+   "file_sys_path": "\\\\lab.local\\SysVol\\lab.local\\Policies\\{A6A6A6A6-0000-4000-8000-000000000006}",
+   "version_number": 1,
+   "flags": 0,
+   "wmi_filter": "[lab.local;{W1};0]",
+   "gpt": {
+    "readable": true,
+    "version": 1,
+    "settings": [
+     {
+      "scope": "machine",
+      "source": "registry_pol",
+      "kind": "registry",
+      "key": "Software\\Policies\\Microsoft\\Windows\\Installer",
+      "name": "AlwaysInstallElevated",
+      "type": "REG_DWORD",
+      "value": "0",
+      "file": "Machine/Registry.pol"
+     }
+    ],
+    "files": 2
+   }
+  }
+ ],
+ "trusts": [
+  {
+   "dn": "CN=partner.local,CN=System,DC=lab,DC=local",
+   "partner": "partner.local",
+   "flat_name": "PARTNER",
+   "direction": 3,
+   "type": 2,
+   "attributes": 8,
+   "sid": "S-1-5-21-5-6-7"
+  }
+ ],
+ "psos": null,
+ "wmi_filters": [
+  {
+   "dn": "CN={W1},CN=SOM,CN=WMIPolicy,CN=System,DC=lab,DC=local",
+   "id": "{W1}",
+   "name": "Portables",
+   "query": "1;3;10;48;WQL;root\\CIMv2;SELECT * FROM Win32_Battery;"
+  }
+ ],
+ "admin_sd_holder": {
+  "dn": "CN=AdminSDHolder,CN=System,DC=lab,DC=local",
+  "sd": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAADHNTpCjmt0hFWhrsYAAgAAAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GAAIAAAQAkAAFAAAAAAAUAP8BDwABAQAAAAAABRIAAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgACAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgcCAAAAABgAvwEOAAECAAAAAAAFIAAAACACAAAAABQAlAACAAEBAAAAAAAFCwAAAA=="
+ },
+ "recycle_bin": true,
+ "schema_guids": {
+  "bf9679c0-0de6-11d0-a285-00aa003049e2": "member",
+  "f30e3bbe-9ff0-11d1-b603-0000f80367c1": "gPLink"
+ },
+ "extended_rights": {
+  "00299570-246d-11d0-a768-00aa006e0529": "Reset Password",
+  "1131f6aa-9c07-11d1-f79f-00c04fc2dcd2": "Replicating Directory Changes",
+  "1131f6ad-9c07-11d1-f79f-00c04fc2dcd2": "Replicating Directory Changes All",
+  "edacfd8f-ffb3-11d1-b41d-00a0c968f939": "Apply Group Policy"
+ },
+ "netlogon": {
+  "path": "\\\\lab.local\\NETLOGON",
+  "files": [
+   {
+    "path": "agent/setup.ps1",
+    "size": 22,
+    "sd": "AQAEgBQAAAAkAAAAAAAAAEAAAAABAgAAAAAABSAAAAAgAgAAAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GAAIAAAQASAADAAAAAAAUAP8BHwABAQAAAAAABRIAAAAAABgA/wEfAAECAAAAAAAFIAAAACACAAAAABQAqQASAAEBAAAAAAAFCwAAAA=="
+   },
+   {
+    "path": "logon.bat",
+    "size": 73,
+    "sd": "AQAEgBQAAAAkAAAAAAAAAEAAAAABAgAAAAAABSAAAAAgAgAAAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GAAIAAAQASAADAAAAAAAUAP8BHwABAQAAAAAABRIAAAAAABgA/wEfAAECAAAAAAAFIAAAACACAAAAABQAqQASAAEBAAAAAAAFCwAAAA=="
+   },
+   {
+    "path": "map-drives.vbs",
+    "size": 85,
+    "sd": "AQAEgBQAAAAkAAAAAAAAAEAAAAABAgAAAAAABSAAAAAgAgAAAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GAAIAAAQASAADAAAAAAAUAP8BHwABAQAAAAAABRIAAAAAABgA/wEfAAECAAAAAAAFIAAAACACAAAAABQAqQASAAEBAAAAAAAFCwAAAA=="
+   }
+  ],
+  "sd": "AQAEgBQAAAAkAAAAAAAAAEAAAAABAgAAAAAABSAAAAAgAgAAAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GAAIAAAQASAADAAAAAAAUAP8BHwABAQAAAAAABRIAAAAAABgA/wEfAAECAAAAAAAFIAAAACACAAAAABQAqQASAAEBAAAAAAAFCwAAAA=="
+ },
+ "gaps": [
+  {
+   "item": "pso",
+   "reason": "Password Settings Container empty or not readable with this account"
+  }
+ ]
+}

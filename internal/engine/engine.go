@@ -29,12 +29,12 @@ const SlowDelay = 400 * time.Millisecond
 
 // CollectOptions drive a live collection.
 type CollectOptions struct {
-	DC        string `json:"dc"`
-	Domain    string `json:"domain"`
-	Slow      bool   `json:"slow"`
-	NoSysvol  bool   `json:"no_sysvol"`
-	NoSchema  bool   `json:"no_schema"`
-	Progress  func(step string, index, total int) `json:"-"`
+	DC       string                              `json:"dc"`
+	Domain   string                              `json:"domain"`
+	Slow     bool                                `json:"slow"`
+	NoSysvol bool                                `json:"no_sysvol"`
+	NoSchema bool                                `json:"no_schema"`
+	Progress func(step string, index, total int) `json:"-"`
 }
 
 // Collect discovers a DC, binds with the session credentials and builds

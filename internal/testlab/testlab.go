@@ -246,6 +246,9 @@ func build(vuln bool) *Lab {
 					u.AdminCount = 1
 				}
 				u.SPNs = []string{"MSSQLSvc/srv-erp.lab.local:1433"}
+				if !vuln {
+					u.SPNs = nil // moved to a gMSA in the clean lab
+				}
 			}),
 		user("CN=svc_web,"+ouSvc, "svc_web", 1104, normal, func(u *model.User) {
 			if vuln {

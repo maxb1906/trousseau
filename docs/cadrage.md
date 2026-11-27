@@ -200,8 +200,8 @@ trousseau/
 ## 13. Décisions à prendre
 
 - [ ] Nom définitif : Trousseau (proposé), Charpente ou Filiation
-- [ ] Licence : GPL-3.0, alignée sur Aplomb ?
-- [ ] Seuils par défaut (dormance 90 j, krbtgt 180 j) : en dur ou dans un fichier de profil ?
-- [ ] GUI Wails en v1.x ou CLI seulement ?
-- [ ] Table de correspondance Aplomb : dans Trousseau (proposé) ou dans un module partagé de la suite ?
+- [x] Licence : GPL-3.0, alignée sur Aplomb ? → GPL-3.0 (LICENSE présent)
+- [ ] Seuils par défaut (dormance 90 j, krbtgt 180 j) : en dur ou dans un fichier de profil ? → provisoirement : valeurs par défaut en dur, réglables par option (CLI) et dans l'interface
+- [x] GUI Wails en v1.x ou CLI seulement ? → GUI Wails livrée dès la v1, dans le même exe que la CLI (2026-11-27)
+- [ ] Table de correspondance Aplomb : dans Trousseau (proposé) ou dans un module partagé de la suite ? → provisoirement dans Trousseau (mapping/aplomb.yaml, embarquée)
 - [ ] Lecture du tenant Entra ID : v2 optionnelle ou outil séparé ?

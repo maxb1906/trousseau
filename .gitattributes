@@ -1,0 +1,6 @@
+# Les domaines de lab (testdata) sont comparés octet pour octet : jamais de CRLF.
+**/testdata/** -text
+*.json -text
+*.yaml -text
+*.syso binary
+*.ico binary

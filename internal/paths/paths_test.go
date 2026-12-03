@@ -42,3 +42,13 @@ func TestPaths(t *testing.T) {
 		t.Error("clean lab should only show the expected connector path")
 	}
 }
+
+func TestPathsDutch(t *testing.T) {
+	for _, p := range Build(checks.NewCtx(testlab.Vulnerable().Snapshot, checks.Options{})) {
+		for _, st := range p.Steps {
+			if st.Text.NL == "" || (st.Kind == KindEffect && st.Text.NL == st.Text.FR && st.Text.FR != st.Text.EN) {
+				t.Errorf("%s: step without nl: %+v", p.Check, st.Text)
+			}
+		}
+	}
+}

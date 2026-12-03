@@ -237,7 +237,7 @@ func run(c *Ctx, chk *Check) (r Result) {
 	defer func() {
 		if p := recover(); p != nil {
 			r.Status = NotEvaluable
-			r.Note = i18n.F("Erreur interne du contrôle : %v", "Internal error in the control: %v", p)
+			r.Note = i18n.F("Erreur interne du contrôle : %v", "Interne fout in de controle: %v", "Internal error in the control: %v", p)
 			r.Findings = nil
 		}
 	}()
@@ -285,11 +285,13 @@ func info(f []Finding, note i18n.T) Outcome {
 
 var noteSD = i18n.T{
 	FR: "Non évaluable avec ce compte : les descripteurs de sécurité (nTSecurityDescriptor) n'ont pas été renvoyés.",
+	NL: "Niet te evalueren met dit account: de beveiligingsdescriptors (nTSecurityDescriptor) zijn niet teruggegeven.",
 	EN: "Not evaluable with this account: security descriptors (nTSecurityDescriptor) were not returned.",
 }
 
 var noteSysvol = i18n.T{
 	FR: "Non évaluable avec ce compte : SYSVOL n'a pas pu être lu.",
+	NL: "Niet te evalueren met dit account: SYSVOL kon niet worden gelezen.",
 	EN: "Not evaluable with this account: SYSVOL could not be read.",
 }
 

@@ -45,6 +45,7 @@ rules:
       - {kind: registry, key: 'Software\Policies\Microsoft\Windows NT\DNSClient', name: EnableNetbios, expect: {equals: "0"}}
     note:
       fr: Stratégie « Configurer les paramètres NetBIOS » (Windows 11 22H2+, Server 2025) ; sur les versions antérieures, NetbiosOptions se règle par interface (DHCP ou GPP Registre).
+      nl: "Beleid \"NetBIOS-instellingen configureren\" (Windows 11 22H2+, Server 2025); op oudere versies wordt NetbiosOptions per interface ingesteld (DHCP of GPP-register)."
       en: '"Configure NetBIOS settings" policy (Windows 11 22H2+, Server 2025); on earlier versions NetbiosOptions is set per interface (DHCP or GPP Registry).'
   - aplomb: SYS-006
     fixable: true
@@ -52,6 +53,7 @@ rules:
       - {kind: registry, key: 'SYSTEM\CurrentControlSet\Control\SecurityProviders\WDigest', name: UseLogonCredential, expect: {equals: "0"}}
     note:
       fr: Modèle d'administration « MS Security Guide » (SecGuide.admx) ou préférence Registre.
+      nl: "Beheersjabloon \"MS Security Guide\" (SecGuide.admx) of een registervoorkeur."
       en: '"MS Security Guide" administrative template (SecGuide.admx) or a Registry preference.'
   - aplomb: SYS-007
     fixable: true
@@ -67,6 +69,7 @@ rules:
     fixable: false
     note:
       fr: "Fonctionnalité Windows à désinstaller (Disable-WindowsOptionalFeature), pas un paramètre de stratégie."
+      nl: "Een Windows-onderdeel om te verwijderen (Disable-WindowsOptionalFeature), geen beleidsinstelling."
       en: "A Windows feature to uninstall (Disable-WindowsOptionalFeature), not a policy setting."
   - aplomb: SYS-010
     fixable: true
@@ -83,11 +86,13 @@ rules:
       - {kind: registry, key: 'Software\Policies\Microsoft\Windows\WindowsUpdate\AU', name: NoAutoUpdate, expect: {equals: "0"}}
     note:
       fr: "La GPO active les mises à jour automatiques mais ne les installe pas d'elle-même."
+      nl: "De GPO schakelt automatische updates in, maar installeert ze niet zelf."
       en: "The GPO enables automatic updates but does not install them by itself."
   - aplomb: SYS-013
     fixable: false
     note:
       fr: "Réglage du firmware UEFI."
+      nl: "Een UEFI-firmware-instelling."
       en: "A UEFI firmware setting."
 
   # ---------------------------------------------------------------- Services
@@ -95,21 +100,25 @@ rules:
     fixable: false
     note:
       fr: "Corriger le chemin du service (registre local)."
+      nl: "Corrigeer het pad van de service (lokaal register)."
       en: "Fix the service path (local registry)."
   - aplomb: SVC-002
     fixable: false
     note:
       fr: "Droits NTFS du programme du service."
+      nl: "NTFS-rechten op het uitvoerbare bestand van de service."
       en: "NTFS rights on the service binary."
   - aplomb: SVC-003
     fixable: false
     note:
       fr: "Droits sur la clé de registre du service."
+      nl: "Rechten op de registersleutel van de service."
       en: "Rights on the service registry key."
   - aplomb: SVC-004
     fixable: false
     note:
       fr: "Réinstaller le logiciel dans Program Files."
+      nl: "Installeer de software opnieuw onder Program Files."
       en: "Reinstall the software under Program Files."
   - aplomb: SVC-005
     fixable: true
@@ -121,6 +130,7 @@ rules:
     fixable: false
     note:
       fr: "Droits NTFS du fichier lancé par la tâche."
+      nl: "NTFS-rechten op het bestand dat de taak uitvoert."
       en: "NTFS rights on the file run by the task."
   - aplomb: TSK-002
     fixable: false
@@ -128,6 +138,7 @@ rules:
     fixable: false
     note:
       fr: "Tâche à analyser (possible persistance malveillante)."
+      nl: "Te onderzoeken taak (mogelijk kwaadaardige persistentie)."
       en: "Task to investigate (possible malicious persistence)."
   - aplomb: TSK-004
     fixable: false
@@ -141,6 +152,7 @@ rules:
       - {kind: system_access, name: MinimumPasswordLength, expect: {min: 12}}
     note:
       fr: "Pour les comptes du domaine, seule la GPO liée à la racine du domaine compte ; ailleurs elle ne règle que les comptes locaux."
+      nl: "Voor domeinaccounts telt alleen de GPO die aan de domeinroot is gekoppeld; elders stelt ze alleen de lokale accounts in."
       en: "For domain accounts only the GPO linked to the domain root counts; elsewhere it only sets local accounts."
   - aplomb: ACC-002
     fixable: true
@@ -169,6 +181,7 @@ rules:
       - {kind: group, name: '*S-1-5-32-544', expect: {present: true}}
     note:
       fr: "Groupes restreints ou préférence « Groupes locaux » sur Administrateurs (S-1-5-32-544)."
+      nl: "Beperkte groepen of een voorkeur \"Lokale groepen\" op Administrators (S-1-5-32-544)."
       en: "Restricted groups or a \"Local Groups\" preference on Administrators (S-1-5-32-544)."
   - aplomb: ACC-008
     fixable: false
@@ -188,6 +201,7 @@ rules:
       - {kind: registry, key: 'SOFTWARE\Policies\Microsoft\FVE', name: UseAdvancedStartup, expect: {present: true}}
     note:
       fr: "La GPO configure BitLocker sans déclencher le chiffrement (script, Intune ou MBAM nécessaire)."
+      nl: "De GPO configureert BitLocker zonder de versleuteling te starten (script, Intune of MBAM nodig)."
       en: "The GPO configures BitLocker without starting encryption (script, Intune or MBAM needed)."
   - aplomb: BDE-002
     fixable: false
@@ -205,6 +219,7 @@ rules:
       - {kind: registry, key: 'SOFTWARE\Policies\Microsoft\FVE', name: FDVEncryptionType, expect: {present: true}}
     note:
       fr: "La GPO configure les lecteurs de données sans les chiffrer."
+      nl: "De GPO configureert de gegevensstations zonder ze te versleutelen."
       en: "The GPO configures data drives without encrypting them."
   - aplomb: BDE-006
     fixable: true
@@ -219,11 +234,13 @@ rules:
       - {kind: registry, key: 'Software\Policies\Microsoft\Windows Defender\Real-Time Protection', name: DisableRealtimeMonitoring, expect: {equals: "0"}}
     note:
       fr: "Vérifier aussi qu'aucune GPO ne définit DisableAntiSpyware = 1."
+      nl: "Controleer ook dat geen enkele GPO DisableAntiSpyware = 1 instelt."
       en: "Also check that no GPO sets DisableAntiSpyware = 1."
   - aplomb: DEF-002
     fixable: false
     note:
       fr: "La protection contre les falsifications se gère par Intune ou le portail Defender."
+      nl: "Manipulatiebeveiliging wordt beheerd via Intune of de Defender-portal."
       en: "Tamper protection is managed by Intune or the Defender portal."
   - aplomb: DEF-003
     fixable: false
@@ -233,6 +250,7 @@ rules:
       - {kind: registry, key: 'Software\Policies\Microsoft\Windows Defender\Exclusions', name: Exclusions_Paths, expect: {equals: "0"}}
     note:
       fr: "Retirer les exclusions larges définies dans les GPO (Exclusions\\Paths, Extensions, Processes)."
+      nl: "Verwijder brede uitsluitingen die in GPO's zijn gedefinieerd (Exclusions\\Paths, Extensions, Processes)."
       en: "Remove broad exclusions defined in GPOs (Exclusions\\Paths, Extensions, Processes)."
   - aplomb: DEF-005
     fixable: true
@@ -252,6 +270,7 @@ rules:
     fixable: false
     note:
       fr: "Droits du partage et NTFS."
+      nl: "Share- en NTFS-rechten."
       en: "Share and NTFS rights."
   - aplomb: SMB-002
     fixable: false
@@ -261,6 +280,7 @@ rules:
       - {kind: registry, key: 'SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters', name: SMB1, expect: {equals: "0"}}
     note:
       fr: "Modèle « MS Security Guide » (Configurer le serveur SMB v1)."
+      nl: "Sjabloon \"MS Security Guide\" (Configure SMB v1 server)."
       en: "\"MS Security Guide\" template (Configure SMB v1 server)."
   - aplomb: SMB-004
     fixable: true

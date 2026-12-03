@@ -10,16 +10,27 @@ import (
 )
 
 func TestCatalogsComplete(t *testing.T) {
-	fr, en := Catalog("fr"), Catalog("en")
-	for k := range fr {
-		if en[k] == "" {
-			t.Errorf("en: missing %s", k)
+	fr := Catalog("fr")
+	for _, l := range []string{"nl", "en"} {
+		other := Catalog(l)
+		for k, v := range fr {
+			if other[k] == "" {
+				t.Errorf("%s: missing %s", l, k)
+			}
+			for _, ph := range regexp.MustCompile(`\{[a-z_]+\}`).FindAllString(v, -1) {
+				if !strings.Contains(other[k], ph) {
+					t.Errorf("%s: %s lacks %s", l, k, ph)
+				}
+			}
+		}
+		for k := range other {
+			if fr[k] == "" {
+				t.Errorf("fr: missing %s (present in %s)", k, l)
+			}
 		}
 	}
-	for k := range en {
-		if fr[k] == "" {
-			t.Errorf("fr: missing %s", k)
-		}
+	if Normalize("nl-BE") != "nl" || (T{FR: "a", EN: "b"}).Get("nl") != "b" || (T{FR: "a", NL: "c", EN: "b"}).Get("nl") != "c" {
+		t.Fatal("nl")
 	}
 	if S("en", "report.coverage", "n", "80") != "80% of controls evaluated" || S("fr", "nope") != "nope" {
 		t.Fatal("S")

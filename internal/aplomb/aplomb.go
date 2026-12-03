@@ -400,7 +400,7 @@ func ForHost(t *Table, ix *dirindex.Index, rep *Report) *HostBridge {
 			d.Status, d.Fixable, d.Note = DiagNotFixable, r.Fixable, r.Note
 		case res == nil:
 			d.Status, d.Fixable = DiagMissing, r.Fixable
-			d.Note = i18n.T{FR: "Machine absente de l'annuaire collecté : GPO effectives inconnues.", EN: "Host not found in the collected directory: effective GPOs unknown."}
+			d.Note = i18n.T{FR: "Machine absente de l'annuaire collecté : GPO effectives inconnues.", NL: "Host niet gevonden in de verzamelde directory: effectieve GPO's onbekend.", EN: "Host not found in the collected directory: effective GPOs unknown."}
 		default:
 			d = diagnose(r, ix, res, links)
 			d.Level = c.Level

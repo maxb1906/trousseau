@@ -13,75 +13,76 @@ import (
 
 func init() {
 	register(&Check{ID: "TRS-PRIV-001", Family: "PRIV", Severity: High, Effort: 2,
-		Title: i18n.T{FR: "Comptes utilisateurs Kerberoastables (SPN)", EN: "Kerberoastable user accounts (SPN)"},
+		Title: i18n.T{FR: "Comptes utilisateurs Kerberoastables (SPN)", NL: "Kerberoastbare gebruikersaccounts (SPN)", EN: "Kerberoastable user accounts (SPN)"},
 		Summary: i18n.T{
 			FR: "Un compte utilisateur portant un servicePrincipalName permet à n'importe quel utilisateur du domaine d'obtenir un ticket chiffré avec son mot de passe et de le casser hors ligne. Détecté par lecture d'attribut uniquement : aucun ticket n'est demandé.",
+			NL: "Met een gebruikersaccount dat een servicePrincipalName draagt, kan elke domeingebruiker een ticket verkrijgen dat met zijn wachtwoord is versleuteld en het offline kraken. Alleen gedetecteerd door kenmerken te lezen: er wordt geen ticket aangevraagd.",
 			EN: "A user account with a servicePrincipalName lets any domain user obtain a ticket encrypted with its password and crack it offline. Detected by reading attributes only: no ticket is requested."},
-		Remediation: i18n.T{FR: "Remplacer par un compte de service géré (gMSA), ou imposer un mot de passe long et aléatoire (25+ caractères) et retirer les SPN inutiles.",
+		Remediation: i18n.T{FR: "Remplacer par un compte de service géré (gMSA), ou imposer un mot de passe long et aléatoire (25+ caractères) et retirer les SPN inutiles.", NL: "Vervang door een groepsbeheerd serviceaccount (gMSA), of dwing een lang willekeurig wachtwoord af (25+ tekens) en verwijder overbodige SPN's.",
 			EN: "Replace with a group Managed Service Account (gMSA), or enforce a long random password (25+ characters) and remove unneeded SPNs."},
 		Refs: []string{"MITRE ATT&CK T1558.003"},
 		Run:  privKerberoast})
 	register(&Check{ID: "TRS-PRIV-002", Family: "PRIV", Severity: High, Effort: 1,
-		Title: i18n.T{FR: "Comptes sans pré-authentification Kerberos (AS-REP Roastables)", EN: "Accounts without Kerberos pre-authentication (AS-REP roastable)"},
-		Summary: i18n.T{FR: "L'indicateur DONT_REQ_PREAUTH permet d'obtenir sans mot de passe une réponse chiffrée avec la clé du compte, cassable hors ligne.",
+		Title: i18n.T{FR: "Comptes sans pré-authentification Kerberos (AS-REP Roastables)", NL: "Accounts zonder Kerberos-preauthenticatie (AS-REP roastable)", EN: "Accounts without Kerberos pre-authentication (AS-REP roastable)"},
+		Summary: i18n.T{FR: "L'indicateur DONT_REQ_PREAUTH permet d'obtenir sans mot de passe une réponse chiffrée avec la clé du compte, cassable hors ligne.", NL: "Met de vlag DONT_REQ_PREAUTH kan iedereen zonder wachtwoord een antwoord verkrijgen dat met de sleutel van het account is versleuteld en offline te kraken is.",
 			EN: "The DONT_REQ_PREAUTH flag lets anyone obtain, without a password, a reply encrypted with the account key, crackable offline."},
-		Remediation: i18n.T{FR: "Réactiver la pré-authentification Kerberos.", EN: "Re-enable Kerberos pre-authentication."},
+		Remediation: i18n.T{FR: "Réactiver la pré-authentification Kerberos.", NL: "Schakel Kerberos-preauthenticatie weer in.", EN: "Re-enable Kerberos pre-authentication."},
 		Refs:        []string{"MITRE ATT&CK T1558.004"},
 		Run:         privASREP})
 	register(&Check{ID: "TRS-PRIV-003", Family: "PRIV", Severity: Critical, Effort: 2,
-		Title: i18n.T{FR: "Délégation Kerberos sans contrainte hors contrôleurs de domaine", EN: "Unconstrained Kerberos delegation outside domain controllers"},
-		Summary: i18n.T{FR: "Un compte en délégation sans contrainte conserve les TGT des comptes qui s'y authentifient. Compromis, il permet d'usurper n'importe qui, y compris un DC forcé à s'y connecter.",
+		Title: i18n.T{FR: "Délégation Kerberos sans contrainte hors contrôleurs de domaine", NL: "Onbeperkte Kerberos-delegatie buiten de domeincontrollers", EN: "Unconstrained Kerberos delegation outside domain controllers"},
+		Summary: i18n.T{FR: "Un compte en délégation sans contrainte conserve les TGT des comptes qui s'y authentifient. Compromis, il permet d'usurper n'importe qui, y compris un DC forcé à s'y connecter.", NL: "Een account met onbeperkte delegatie bewaart de TGT's van de accounts die zich erbij aanmelden. Eenmaal gecompromitteerd kan het iedereen imiteren, ook een DC die gedwongen wordt verbinding te maken.",
 			EN: "An account trusted for unconstrained delegation keeps the TGTs of accounts authenticating to it. Once compromised, it can impersonate anyone, including a DC coerced into connecting."},
-		Remediation: i18n.T{FR: "Remplacer par une délégation contrainte ou RBCD limitée aux services nécessaires.", EN: "Replace with constrained delegation or RBCD limited to the required services."},
+		Remediation: i18n.T{FR: "Remplacer par une délégation contrainte ou RBCD limitée aux services nécessaires.", NL: "Vervang door beperkte delegatie of RBCD, beperkt tot de nodige services.", EN: "Replace with constrained delegation or RBCD limited to the required services."},
 		Refs:        []string{"MITRE ATT&CK T1558"},
 		Run:         privUnconstrained})
 	register(&Check{ID: "TRS-PRIV-004", Family: "PRIV", Severity: High, Effort: 2,
-		Title: i18n.T{FR: "Délégation contrainte avec transition de protocole", EN: "Constrained delegation with protocol transition"},
-		Summary: i18n.T{FR: "Avec TRUSTED_TO_AUTH_FOR_DELEGATION, le compte obtient un ticket au nom de n'importe quel utilisateur vers les SPN de msDS-AllowedToDelegateTo, sans que celui-ci se soit authentifié. Vers un DC, c'est une prise de contrôle du domaine.",
+		Title: i18n.T{FR: "Délégation contrainte avec transition de protocole", NL: "Beperkte delegatie met protocolovergang", EN: "Constrained delegation with protocol transition"},
+		Summary: i18n.T{FR: "Avec TRUSTED_TO_AUTH_FOR_DELEGATION, le compte obtient un ticket au nom de n'importe quel utilisateur vers les SPN de msDS-AllowedToDelegateTo, sans que celui-ci se soit authentifié. Vers un DC, c'est une prise de contrôle du domaine.", NL: "Met TRUSTED_TO_AUTH_FOR_DELEGATION krijgt het account een ticket namens elke gebruiker naar de SPN's in msDS-AllowedToDelegateTo, zonder dat die gebruiker zich aanmeldt. Naar een DC is dat een overname van het domein.",
 			EN: "With TRUSTED_TO_AUTH_FOR_DELEGATION, the account gets a ticket as any user to the SPNs in msDS-AllowedToDelegateTo without that user authenticating. Towards a DC, this is a domain takeover."},
-		Remediation: i18n.T{FR: "Retirer la transition de protocole si elle n'est pas indispensable, et ne jamais déléguer vers un service de DC.", EN: "Remove protocol transition unless strictly needed, and never delegate to a DC service."},
+		Remediation: i18n.T{FR: "Retirer la transition de protocole si elle n'est pas indispensable, et ne jamais déléguer vers un service de DC.", NL: "Verwijder de protocolovergang tenzij strikt nodig, en delegeer nooit naar een DC-service.", EN: "Remove protocol transition unless strictly needed, and never delegate to a DC service."},
 		Run:         privConstrained})
 	register(&Check{ID: "TRS-PRIV-005", Family: "PRIV", Severity: High, Effort: 1,
-		Title: i18n.T{FR: "Délégation basée sur les ressources (RBCD) sur des objets sensibles", EN: "Resource-based constrained delegation (RBCD) on sensitive objects"},
-		Summary: i18n.T{FR: "msDS-AllowedToActOnBehalfOfOtherIdentity autorise d'autres comptes à usurper n'importe quel utilisateur auprès de cet objet. Sur un DC ou un serveur de niveau 0, c'est un chemin d'élévation direct.",
+		Title: i18n.T{FR: "Délégation basée sur les ressources (RBCD) sur des objets sensibles", NL: "Resourcegebaseerde beperkte delegatie (RBCD) op gevoelige objecten", EN: "Resource-based constrained delegation (RBCD) on sensitive objects"},
+		Summary: i18n.T{FR: "msDS-AllowedToActOnBehalfOfOtherIdentity autorise d'autres comptes à usurper n'importe quel utilisateur auprès de cet objet. Sur un DC ou un serveur de niveau 0, c'est un chemin d'élévation direct.", NL: "msDS-AllowedToActOnBehalfOfOtherIdentity laat andere accounts elke gebruiker imiteren bij dit object. Op een DC of tier-0-server is dat een rechtstreeks escalatiepad.",
 			EN: "msDS-AllowedToActOnBehalfOfOtherIdentity allows other accounts to impersonate any user to this object. On a DC or tier-0 server, this is a direct escalation path."},
-		Remediation: i18n.T{FR: "Vider l'attribut sauf besoin documenté.", EN: "Clear the attribute unless there is a documented need."},
+		Remediation: i18n.T{FR: "Vider l'attribut sauf besoin documenté.", NL: "Wis het kenmerk tenzij er een gedocumenteerde noodzaak is.", EN: "Clear the attribute unless there is a documented need."},
 		Run:         privRBCD})
 	register(&Check{ID: "TRS-PRIV-006", Family: "PRIV", Severity: Critical, Effort: 1,
-		Title: i18n.T{FR: "Droits de réplication (DCSync) accordés hors des groupes attendus", EN: "Replication rights (DCSync) granted outside expected groups"},
-		Summary: i18n.T{FR: "DS-Replication-Get-Changes et Get-Changes-All sur la racine du domaine permettent d'extraire le hash de tous les comptes, dont krbtgt.",
+		Title: i18n.T{FR: "Droits de réplication (DCSync) accordés hors des groupes attendus", NL: "Replicatierechten (DCSync) toegekend buiten de verwachte groepen", EN: "Replication rights (DCSync) granted outside expected groups"},
+		Summary: i18n.T{FR: "DS-Replication-Get-Changes et Get-Changes-All sur la racine du domaine permettent d'extraire le hash de tous les comptes, dont krbtgt.", NL: "DS-Replication-Get-Changes en Get-Changes-All op de domeinroot maken het mogelijk de hash van elk account uit te lezen, ook die van krbtgt.",
 			EN: "DS-Replication-Get-Changes and Get-Changes-All on the domain root allow extracting the hash of every account, including krbtgt."},
-		Remediation: i18n.T{FR: "Retirer ces droits ; seuls les DC, Administrateurs et le connecteur Entra Connect en ont besoin.", EN: "Remove these rights; only DCs, Administrators and the Entra Connect connector need them."},
+		Remediation: i18n.T{FR: "Retirer ces droits ; seuls les DC, Administrateurs et le connecteur Entra Connect en ont besoin.", NL: "Verwijder deze rechten; alleen de DC's, Administrators en de Entra Connect-connector hebben ze nodig.", EN: "Remove these rights; only DCs, Administrators and the Entra Connect connector need them."},
 		Refs:        []string{"MITRE ATT&CK T1003.006"},
 		Run:         privDCSync})
 	register(&Check{ID: "TRS-PRIV-007", Family: "PRIV", Severity: Critical, Effort: 1,
-		Title: i18n.T{FR: "ACL dangereuses détenues par des groupes larges", EN: "Dangerous ACLs held by broad groups"},
-		Summary: i18n.T{FR: "Domain Users, Authenticated Users ou Everyone détiennent GenericAll, GenericWrite, WriteDacl, WriteOwner, AllExtendedRights ou le reset de mot de passe sur une OU, une GPO, AdminSDHolder, la racine du domaine ou un groupe privilégié.",
+		Title: i18n.T{FR: "ACL dangereuses détenues par des groupes larges", NL: "Gevaarlijke ACL's in handen van brede groepen", EN: "Dangerous ACLs held by broad groups"},
+		Summary: i18n.T{FR: "Domain Users, Authenticated Users ou Everyone détiennent GenericAll, GenericWrite, WriteDacl, WriteOwner, AllExtendedRights ou le reset de mot de passe sur une OU, une GPO, AdminSDHolder, la racine du domaine ou un groupe privilégié.", NL: "Domain Users, Authenticated Users of Everyone hebben GenericAll, GenericWrite, WriteDacl, WriteOwner, AllExtendedRights of wachtwoordherstel op een OU, een GPO, AdminSDHolder, de domeinroot of een bevoorrechte groep.",
 			EN: "Domain Users, Authenticated Users or Everyone hold GenericAll, GenericWrite, WriteDacl, WriteOwner, AllExtendedRights or password reset on an OU, a GPO, AdminSDHolder, the domain root or a privileged group."},
-		Remediation: i18n.T{FR: "Supprimer l'ACE et déléguer à un groupe d'administration dédié si le besoin est réel.", EN: "Remove the ACE and delegate to a dedicated admin group if the need is real."},
+		Remediation: i18n.T{FR: "Supprimer l'ACE et déléguer à un groupe d'administration dédié si le besoin est réel.", NL: "Verwijder de ACE en delegeer aan een aparte beheergroep als de behoefte reëel is.", EN: "Remove the ACE and delegate to a dedicated admin group if the need is real."},
 		Run:         privBroadACL})
 	register(&Check{ID: "TRS-PRIV-008", Family: "PRIV", Severity: Medium, Effort: 2,
-		Title: i18n.T{FR: "Membres des groupes privilégiés (directs et imbriqués)", EN: "Members of privileged groups (direct and nested)"},
-		Summary: i18n.T{FR: "Inventaire des membres effectifs des groupes privilégiés. En défaut si les groupes de niveau 0 comptent trop de comptes, ou contiennent des ordinateurs.",
+		Title: i18n.T{FR: "Membres des groupes privilégiés (directs et imbriqués)", NL: "Leden van bevoorrechte groepen (rechtstreeks en genest)", EN: "Members of privileged groups (direct and nested)"},
+		Summary: i18n.T{FR: "Inventaire des membres effectifs des groupes privilégiés. En défaut si les groupes de niveau 0 comptent trop de comptes, ou contiennent des ordinateurs.", NL: "Inventaris van de effectieve leden van de bevoorrechte groepen. Mislukt als de tier-0-groepen te veel accounts tellen of computers bevatten.",
 			EN: "Inventory of the effective members of privileged groups. Fails when tier-0 groups have too many accounts, or contain computers."},
-		Remediation: i18n.T{FR: "Réduire les membres au strict nécessaire et utiliser des comptes d'administration dédiés.", EN: "Reduce members to the strict minimum and use dedicated admin accounts."},
+		Remediation: i18n.T{FR: "Réduire les membres au strict nécessaire et utiliser des comptes d'administration dédiés.", NL: "Beperk de leden tot het strikte minimum en gebruik aparte beheerdersaccounts.", EN: "Reduce members to the strict minimum and use dedicated admin accounts."},
 		Run:         privMembers})
 	register(&Check{ID: "TRS-PRIV-009", Family: "PRIV", Severity: High, Effort: 1,
-		Title:       i18n.T{FR: "sIDHistory renseigné", EN: "sIDHistory populated"},
-		Summary:     i18n.T{FR: "Un SID historique donne au compte les droits de l'ancien SID. Hérité d'une migration, il est rarement encore utile et peut cacher des privilèges.", EN: "A historical SID grants the account the rights of the old SID. Inherited from a migration, it is rarely still useful and can hide privileges."},
-		Remediation: i18n.T{FR: "Nettoyer sIDHistory une fois la migration terminée.", EN: "Clean sIDHistory once the migration is complete."},
+		Title:       i18n.T{FR: "sIDHistory renseigné", NL: "sIDHistory ingevuld", EN: "sIDHistory populated"},
+		Summary:     i18n.T{FR: "Un SID historique donne au compte les droits de l'ancien SID. Hérité d'une migration, il est rarement encore utile et peut cacher des privilèges.", NL: "Een historische SID geeft het account de rechten van de oude SID. Overgeërfd van een migratie, is ze zelden nog nuttig en kan ze bevoegdheden verbergen.", EN: "A historical SID grants the account the rights of the old SID. Inherited from a migration, it is rarely still useful and can hide privileges."},
+		Remediation: i18n.T{FR: "Nettoyer sIDHistory une fois la migration terminée.", NL: "Ruim sIDHistory op zodra de migratie is afgerond.", EN: "Clean sIDHistory once the migration is complete."},
 		Refs:        []string{"MITRE ATT&CK T1134.005"},
 		Run:         privSIDHistory})
 	register(&Check{ID: "TRS-PRIV-010", Family: "PRIV", Severity: Medium, Effort: 1,
-		Title:       i18n.T{FR: "Quota de création de comptes ordinateur (ms-DS-MachineAccountQuota)", EN: "Machine account creation quota (ms-DS-MachineAccountQuota)"},
-		Summary:     i18n.T{FR: "Tout utilisateur peut créer des comptes ordinateur, ce qui facilite les attaques RBCD et de relais.", EN: "Any user can create computer accounts, which enables RBCD and relay attacks."},
-		Remediation: i18n.T{FR: "Mettre le quota à 0 et déléguer la jonction au domaine à un groupe dédié.", EN: "Set the quota to 0 and delegate domain join to a dedicated group."},
+		Title:       i18n.T{FR: "Quota de création de comptes ordinateur (ms-DS-MachineAccountQuota)", NL: "Quotum voor het aanmaken van computeraccounts (ms-DS-MachineAccountQuota)", EN: "Machine account creation quota (ms-DS-MachineAccountQuota)"},
+		Summary:     i18n.T{FR: "Tout utilisateur peut créer des comptes ordinateur, ce qui facilite les attaques RBCD et de relais.", NL: "Elke gebruiker kan computeraccounts aanmaken, wat RBCD- en relay-aanvallen mogelijk maakt.", EN: "Any user can create computer accounts, which enables RBCD and relay attacks."},
+		Remediation: i18n.T{FR: "Mettre le quota à 0 et déléguer la jonction au domaine à un groupe dédié.", NL: "Zet het quotum op 0 en delegeer het toevoegen aan het domein aan een aparte groep.", EN: "Set the quota to 0 and delegate domain join to a dedicated group."},
 		Run:         privMAQ})
 	register(&Check{ID: "TRS-PRIV-011", Family: "PRIV", Severity: Critical, Effort: 1,
-		Title: i18n.T{FR: "GPO modifiables par des non-administrateurs et liées à des comptes sensibles", EN: "GPOs editable by non-administrators and linked to sensitive accounts"},
-		Summary: i18n.T{FR: "Modifier une GPO qui s'applique à des DC ou à des comptes privilégiés permet d'exécuter du code avec leurs droits.",
+		Title: i18n.T{FR: "GPO modifiables par des non-administrateurs et liées à des comptes sensibles", NL: "GPO's die door niet-beheerders kunnen worden gewijzigd en gekoppeld zijn aan gevoelige accounts", EN: "GPOs editable by non-administrators and linked to sensitive accounts"},
+		Summary: i18n.T{FR: "Modifier une GPO qui s'applique à des DC ou à des comptes privilégiés permet d'exécuter du code avec leurs droits.", NL: "Wie een GPO kan wijzigen die op DC's of bevoorrechte accounts van toepassing is, kan code uitvoeren met hun rechten.",
 			EN: "Editing a GPO that applies to DCs or privileged accounts allows running code with their privileges."},
-		Remediation: i18n.T{FR: "Retirer le droit de modification ou dissocier la GPO des OU sensibles.", EN: "Remove the edit right or unlink the GPO from sensitive OUs."},
+		Remediation: i18n.T{FR: "Retirer le droit de modification ou dissocier la GPO des OU sensibles.", NL: "Ontneem het wijzigingsrecht of ontkoppel de GPO van gevoelige OU's.", EN: "Remove the edit right or unlink the GPO from sensitive OUs."},
 		Run:         privGPOEdit})
 }
 
@@ -100,9 +101,10 @@ func privKerberoast(c *Ctx) Outcome {
 			sev = Critical
 
 		}
-		msg := i18n.F("%d SPN, mot de passe changé il y a %d jours.", "%d SPN, password changed %d days ago.", len(u.SPNs), age)
+		msg := i18n.F("%d SPN, mot de passe changé il y a %d jours.", "%d SPN, wachtwoord %d dagen geleden gewijzigd.", "%d SPN, password changed %d days ago.", len(u.SPNs), age)
 		if c.Ix.IsPrivileged(u.DN) {
 			msg.FR += " Compte privilégié."
+			msg.NL += " Bevoorrecht account."
 			msg.EN += " Privileged account."
 		}
 		f = append(f, Finding{Object: u.SAM, DN: u.DN, Severity: sev, Message: msg,
@@ -124,7 +126,7 @@ func privASREP(c *Ctx) Outcome {
 			sev = Critical
 		}
 		f = append(f, Finding{Object: u.SAM, DN: u.DN, Severity: sev,
-			Message:     i18n.T{FR: "DONT_REQ_PREAUTH (0x400000) positionné.", EN: "DONT_REQ_PREAUTH (0x400000) is set."},
+			Message:     i18n.T{FR: "DONT_REQ_PREAUTH (0x400000) positionné.", NL: "DONT_REQ_PREAUTH (0x400000) is ingesteld.", EN: "DONT_REQ_PREAUTH (0x400000) is set."},
 			Evidence:    []Evidence{uacEv(&u.Account)},
 			Remediation: fmt.Sprintf("Set-ADAccountControl -Identity %s -DoesNotRequirePreAuth $false", ps(u.SAM))})
 	}
@@ -136,18 +138,19 @@ func privUnconstrained(c *Ctx) Outcome {
 	add := func(a *model.Account, kind i18n.T) {
 		f = append(f, Finding{Object: a.SAM, DN: a.DN,
 			Message: i18n.T{FR: "TRUSTED_FOR_DELEGATION (0x80000) sur un " + kind.FR + " qui n'est pas un DC.",
+				NL: "TRUSTED_FOR_DELEGATION (0x80000) op een " + kind.NL + " die geen DC is.",
 				EN: "TRUSTED_FOR_DELEGATION (0x80000) on a " + kind.EN + " that is not a DC."},
 			Evidence:    []Evidence{uacEv(a)},
 			Remediation: fmt.Sprintf("Set-ADAccountControl -Identity %s -TrustedForDelegation $false", ps(a.SAM))})
 	}
 	for _, pc := range c.Snap.Computers {
 		if pc.Has(model.UACTrustedForDeleg) && !pc.IsDC() && pc.Enabled() {
-			add(&pc.Account, i18n.T{FR: "ordinateur", EN: "computer"})
+			add(&pc.Account, i18n.T{FR: "ordinateur", NL: "computer", EN: "computer"})
 		}
 	}
 	for _, u := range c.Snap.Users {
 		if u.Has(model.UACTrustedForDeleg) && u.Enabled() {
-			add(&u.Account, i18n.T{FR: "compte utilisateur", EN: "user account"})
+			add(&u.Account, i18n.T{FR: "compte utilisateur", NL: "gebruikersaccount", EN: "user account"})
 		}
 	}
 	return fail(f)
@@ -187,12 +190,13 @@ func privConstrained(c *Ctx) Outcome {
 			return
 		}
 		sev := High
-		msg := i18n.T{FR: "Transition de protocole activée.", EN: "Protocol transition enabled."}
+		msg := i18n.T{FR: "Transition de protocole activée.", NL: "Protocolovergang ingeschakeld.", EN: "Protocol transition enabled."}
 		if len(dcTargets) > 0 {
 			sev = Critical
-			msg = i18n.F("Délégation vers un service de contrôleur de domaine : %s.", "Delegation to a domain controller service: %s.", strings.Join(dcTargets, ", "))
+			msg = i18n.F("Délégation vers un service de contrôleur de domaine : %s.", "Delegatie naar een service van een domeincontroller: %s.", "Delegation to a domain controller service: %s.", strings.Join(dcTargets, ", "))
 			if pt {
 				msg.FR += " Transition de protocole activée."
+				msg.NL += " Protocolovergang ingeschakeld."
 				msg.EN += " Protocol transition enabled."
 			}
 		}
@@ -239,7 +243,7 @@ func privRBCD(c *Ctx) Outcome {
 			sev = Critical
 		}
 		f = append(f, Finding{Object: a.SAM, DN: a.DN, Severity: sev,
-			Message:     i18n.F("Comptes autorisés à usurper des utilisateurs auprès de cet objet : %s.", "Accounts allowed to impersonate users to this object: %s.", strings.Join(who, ", ")),
+			Message:     i18n.F("Comptes autorisés à usurper des utilisateurs auprès de cet objet : %s.", "Accounts die gebruikers bij dit object mogen imiteren: %s.", "Accounts allowed to impersonate users to this object: %s.", strings.Join(who, ", ")),
 			Evidence:    []Evidence{ev(a.DN, "msDS-AllowedToActOnBehalfOfOtherIdentity", strings.Join(who, "; "))},
 			Remediation: fmt.Sprintf("Set-ADObject -Identity %s -Clear 'msDS-AllowedToActOnBehalfOfOtherIdentity'", ps(a.DN))})
 	}
@@ -317,7 +321,7 @@ func privDCSync(c *Ctx) Outcome {
 		}
 		name := c.principalLabel(sid)
 		f = append(f, Finding{Object: name, DN: c.Snap.Domain.DN,
-			Message:     i18n.F("%s peut répliquer les secrets du domaine (DCSync).", "%s can replicate domain secrets (DCSync).", name),
+			Message:     i18n.F("%s peut répliquer les secrets du domaine (DCSync).", "%s kan de geheimen van het domein repliceren (DCSync).", "%s can replicate domain secrets (DCSync).", name),
 			Evidence:    []Evidence{ev(c.Snap.Domain.DN, "nTSecurityDescriptor", fmt.Sprintf("Allow %s DS-Replication-Get-Changes + Get-Changes-All", sid))},
 			Remediation: removeACEScript(c.Snap.Domain.DN, sid)})
 	}
@@ -437,17 +441,17 @@ func dedupRights(rs []secdesc.Right) []secdesc.Right {
 func kindLabel(kind string) i18n.T {
 	switch kind {
 	case "domain":
-		return i18n.T{FR: "la racine du domaine", EN: "the domain root"}
+		return i18n.T{FR: "la racine du domaine", NL: "de domeinroot", EN: "the domain root"}
 	case "adminsdholder":
-		return i18n.T{FR: "AdminSDHolder", EN: "AdminSDHolder"}
+		return i18n.T{FR: "AdminSDHolder", NL: "AdminSDHolder", EN: "AdminSDHolder"}
 	case "group":
-		return i18n.T{FR: "le groupe privilégié", EN: "the privileged group"}
+		return i18n.T{FR: "le groupe privilégié", NL: "de bevoorrechte groep", EN: "the privileged group"}
 	case "ou":
-		return i18n.T{FR: "l'OU", EN: "the OU"}
+		return i18n.T{FR: "l'OU", NL: "de OU", EN: "the OU"}
 	case "gpo":
-		return i18n.T{FR: "la GPO", EN: "the GPO"}
+		return i18n.T{FR: "la GPO", NL: "de GPO", EN: "the GPO"}
 	}
-	return i18n.T{FR: kind, EN: kind}
+	return i18n.Same(kind)
 }
 
 func privBroadACL(c *Ctx) Outcome {
@@ -462,6 +466,7 @@ func privBroadACL(c *Ctx) Outcome {
 		k := kindLabel(a.Kind)
 		f = append(f, Finding{Object: a.Label, DN: a.Target, Severity: a.Severity,
 			Message: i18n.T{FR: fmt.Sprintf("%s détient %s sur %s « %s ».", name, rightsString(a.Rights), k.FR, a.Label),
+				NL: fmt.Sprintf("%s heeft %s op %s \"%s\".", nameEN, rightsString(a.Rights), k.NL, a.Label),
 				EN: fmt.Sprintf("%s holds %s on %s \"%s\".", nameEN, rightsString(a.Rights), k.EN, a.Label)},
 			Evidence:    []Evidence{ev(a.Target, "nTSecurityDescriptor", fmt.Sprintf("Allow %s %s", a.SID, rightsString(a.Rights)))},
 			Remediation: removeACEScript(a.Target, a.SID)})
@@ -500,9 +505,10 @@ func privMembers(c *Ctx) Outcome {
 			}
 		}
 		sev := Info
-		msg := i18n.F("%d membre(s) effectif(s), dont %d actif(s).", "%d effective member(s), %d enabled.", len(members), enabled)
+		msg := i18n.F("%d membre(s) effectif(s), dont %d actif(s).", "%d effectieve leden, %d ingeschakeld.", "%d effective member(s), %d enabled.", len(members), enabled)
 		if len(computers) > 0 && g.Tier0 {
 			sev, failed = High, true
+			msg.NL += " Computers als lid: " + strings.Join(computers, ", ") + "."
 			msg.FR += " Ordinateurs membres : " + strings.Join(computers, ", ") + "."
 			msg.EN += " Computer members: " + strings.Join(computers, ", ") + "."
 		}
@@ -513,7 +519,7 @@ func privMembers(c *Ctx) Outcome {
 	if len(tier0) > c.Opt.MaxTier0 {
 		failed = true
 		f = append(f, Finding{Object: "Tier 0", Severity: Medium,
-			Message: i18n.F("%d comptes utilisateurs actifs ont des droits d'administration du domaine (seuil : %d).",
+			Message: i18n.F("%d comptes utilisateurs actifs ont des droits d'administration du domaine (seuil : %d).", "%d ingeschakelde gebruikersaccounts hebben domeinbeheerdersrechten (drempel: %d).",
 				"%d enabled user accounts have domain admin rights (threshold: %d).", len(tier0), c.Opt.MaxTier0)})
 	}
 	if failed {
@@ -541,7 +547,7 @@ func privSIDHistory(c *Ctx) Outcome {
 			rm = append(rm, ps(s))
 		}
 		f = append(f, Finding{Object: a.SAM, DN: a.DN, Severity: sev,
-			Message:     i18n.F("%d SID historique(s).", "%d historical SID(s).", len(a.SIDHistory)),
+			Message:     i18n.F("%d SID historique(s).", "%d historische SID('s).", "%d historical SID(s).", len(a.SIDHistory)),
 			Evidence:    []Evidence{ev(a.DN, "sIDHistory", strings.Join(a.SIDHistory, "; "))},
 			Remediation: fmt.Sprintf("Set-ADUser -Identity %s -Remove @{sIDHistory=%s}", ps(a.DN), strings.Join(rm, ","))})
 	}
@@ -557,13 +563,13 @@ func privSIDHistory(c *Ctx) Outcome {
 func privMAQ(c *Ctx) Outcome {
 	q := c.Snap.Domain.MachineAccountQuota
 	if q == nil {
-		return notEvaluable(i18n.T{FR: "Attribut ms-DS-MachineAccountQuota non lu.", EN: "ms-DS-MachineAccountQuota attribute not read."})
+		return notEvaluable(i18n.T{FR: "Attribut ms-DS-MachineAccountQuota non lu.", NL: "Kenmerk ms-DS-MachineAccountQuota niet gelezen.", EN: "ms-DS-MachineAccountQuota attribute not read."})
 	}
 	if *q <= 0 {
 		return pass()
 	}
 	return fail([]Finding{{Object: c.Snap.Domain.DNSName, DN: c.Snap.Domain.DN,
-		Message:     i18n.F("Chaque utilisateur peut créer %d comptes ordinateur.", "Each user can create %d computer accounts.", *q),
+		Message:     i18n.F("Chaque utilisateur peut créer %d comptes ordinateur.", "Elke gebruiker kan %d computeraccounts aanmaken.", "Each user can create %d computer accounts.", *q),
 		Evidence:    []Evidence{ev(c.Snap.Domain.DN, "ms-DS-MachineAccountQuota", *q)},
 		Remediation: fmt.Sprintf("Set-ADDomain -Identity %s -Replace @{'ms-DS-MachineAccountQuota'=0}", ps(c.Snap.Domain.DNSName))}})
 }
@@ -663,7 +669,7 @@ func privGPOEdit(c *Ctx) Outcome {
 			rem += removeACEScript(g.DN, s) + "\n"
 		}
 		f = append(f, Finding{Object: g.DisplayName, DN: g.DN,
-			Message: i18n.F("Modifiable par %s ; liée à : %s.", "Editable by %s; linked to: %s.", strings.Join(names, ", "), strings.Join(where, "; ")),
+			Message: i18n.F("Modifiable par %s ; liée à : %s.", "Wijzigbaar door %s; gekoppeld aan: %s.", "Editable by %s; linked to: %s.", strings.Join(names, ", "), strings.Join(where, "; ")),
 			Evidence: []Evidence{ev(g.DN, "nTSecurityDescriptor", "Write: "+strings.Join(eds, "; ")),
 				ev(g.DN, "gPLink (containers)", strings.Join(where, "; "))},
 			Remediation: strings.TrimSpace(rem)})

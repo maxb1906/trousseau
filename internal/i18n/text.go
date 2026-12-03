@@ -1,5 +1,5 @@
-// Package i18n holds bilingual texts (French first, English) and the
-// interface/report string catalogs.
+// Package i18n holds the trilingual texts (French first, Dutch, English) and
+// the interface/report string catalogs.
 package i18n
 
 import (
@@ -11,35 +11,52 @@ import (
 	"strings"
 )
 
-// T is a text in French and English.
+// T is a text in French, Dutch and English.
 type T struct {
 	FR string `json:"fr"`
+	NL string `json:"nl,omitempty"`
 	EN string `json:"en"`
 }
 
-// Get returns the text in lang, falling back to French.
+// Get returns the text in lang; Dutch falls back to English, then French
+// (suite contract v2), English falls back to French.
 func (t T) Get(lang string) string {
-	if lang == "en" && t.EN != "" {
-		return t.EN
+	switch Normalize(lang) {
+	case "nl":
+		if t.NL != "" {
+			return t.NL
+		}
+		fallthrough
+	case "en":
+		if t.EN != "" {
+			return t.EN
+		}
 	}
 	return t.FR
 }
 
 // Empty reports whether the text is empty.
-func (t T) Empty() bool { return t.FR == "" && t.EN == "" }
+func (t T) Empty() bool { return t.FR == "" && t.NL == "" && t.EN == "" }
 
-// F builds a T by formatting both languages with the same arguments.
-func F(fr, en string, args ...any) T {
-	return T{FR: fmt.Sprintf(fr, args...), EN: fmt.Sprintf(en, args...)}
+// F builds a T by formatting the three languages with the same arguments.
+func F(fr, nl, en string, args ...any) T {
+	return T{FR: fmt.Sprintf(fr, args...), NL: fmt.Sprintf(nl, args...), EN: fmt.Sprintf(en, args...)}
 }
 
-// Languages supported.
-var Languages = []string{"fr", "en"}
+// Same is a text identical in every language (names, identifiers).
+func Same(s string) T { return T{FR: s, NL: s, EN: s} }
 
-// Normalize returns "fr" or "en".
+// Languages supported.
+var Languages = []string{"fr", "nl", "en"}
+
+// Normalize returns "fr", "nl" or "en".
 func Normalize(lang string) string {
-	if strings.HasPrefix(strings.ToLower(lang), "en") {
+	l := strings.ToLower(lang)
+	switch {
+	case strings.HasPrefix(l, "en"):
 		return "en"
+	case strings.HasPrefix(l, "nl"):
+		return "nl"
 	}
 	return "fr"
 }
@@ -55,7 +72,7 @@ func Detect() string {
 	return detectOS()
 }
 
-//go:embed fr.json en.json
+//go:embed fr.json nl.json en.json
 var catalogs embed.FS
 
 var strs = map[string]map[string]string{}

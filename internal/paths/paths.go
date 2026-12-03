@@ -36,13 +36,16 @@ type Path struct {
 	Steps    []Step          `json:"steps"`
 }
 
-func p(t string) Step      { return Step{KindPrincipal, i18n.T{FR: t, EN: t}} }
-func r(t string) Step      { return Step{KindRight, i18n.T{FR: t, EN: t}} }
-func o(t string) Step      { return Step{KindObject, i18n.T{FR: t, EN: t}} }
-func e(fr, en string) Step { return Step{KindEffect, i18n.T{FR: fr, EN: en}} }
+func p(t string) Step          { return Step{KindPrincipal, i18n.Same(t)} }
+func r(t string) Step          { return Step{KindRight, i18n.Same(t)} }
+func o(t string) Step          { return Step{KindObject, i18n.Same(t)} }
+func e(fr, nl, en string) Step { return Step{KindEffect, i18n.T{FR: fr, NL: nl, EN: en}} }
+
+// tr sets the Dutch and English text of a step built in French.
+func (s *Step) tr(nl, en string) { s.Text.NL, s.Text.EN = nl, en }
 
 func anyUser() Step {
-	return Step{KindPrincipal, i18n.T{FR: "Tout utilisateur du domaine", EN: "Any domain user"}}
+	return Step{KindPrincipal, i18n.T{FR: "Tout utilisateur du domaine", NL: "Elke domeingebruiker", EN: "Any domain user"}}
 }
 
 func names(list []string, max int) string {
@@ -98,18 +101,18 @@ func Build(c *checks.Ctx) []Path {
 		right := r(rightsString(a.Rights))
 		switch a.Kind {
 		case "domain":
-			add(checks.Critical, "TRS-PRIV-007", who, right, o(a.Label), e("contrôle du domaine", "domain takeover"))
+			add(checks.Critical, "TRS-PRIV-007", who, right, o(a.Label), e("contrôle du domaine", "overname van het domein", "domain takeover"))
 		case "adminsdholder":
 			add(checks.Critical, "TRS-PRIV-007", who, right, o("AdminSDHolder"),
-				e("ACL recopiée sur tous les comptes protégés (SDProp, 60 min)", "ACL copied to every protected account (SDProp, 60 min)"))
+				e("ACL recopiée sur tous les comptes protégés (SDProp, 60 min)", "ACL gekopieerd naar alle beschermde accounts (SDProp, 60 min)", "ACL copied to every protected account (SDProp, 60 min)"))
 		case "group":
 			priv := privOf(c, a.Target)
 			if priv != "" && !strings.EqualFold(priv, a.Label) {
 				add(checks.Critical, "TRS-PRIV-007", who, right, o("groupe "+a.Label), r("membre de"), o(priv))
-				out[len(out)-1].Steps[2].Text.EN = "group " + a.Label
-				out[len(out)-1].Steps[3].Text.EN = "member of"
+				out[len(out)-1].Steps[2].tr("groep "+a.Label, "group "+a.Label)
+				out[len(out)-1].Steps[3].tr("lid van", "member of")
 			} else {
-				add(checks.Critical, "TRS-PRIV-007", who, right, o(a.Label), e("ajout de membres au groupe privilégié", "adding members to the privileged group"))
+				add(checks.Critical, "TRS-PRIV-007", who, right, o(a.Label), e("ajout de membres au groupe privilégié", "leden toevoegen aan de bevoorrechte groep", "adding members to the privileged group"))
 			}
 		case "gpo":
 			where, objs, sensitive := gpoTargets(guidOf(c, a.Target))
@@ -121,10 +124,10 @@ func Build(c *checks.Ctx) []Path {
 				continue
 			}
 			steps := []Step{who, right, o("GPO « " + a.Label + " »"), r("liée à"), o("OU " + names(where, 3))}
-			steps[2].Text.EN = "GPO \"" + a.Label + "\""
-			steps[3].Text.EN = "linked to"
+			steps[2].tr("GPO \""+a.Label+"\"", "GPO \""+a.Label+"\"")
+			steps[3].tr("gekoppeld aan", "linked to")
 			if len(objs) > 0 {
-				steps = append(steps, e("s'applique à "+names(objs, 4), "applies to "+names(objs, 4)))
+				steps = append(steps, e("s'applique à "+names(objs, 4), "geldt voor "+names(objs, 4), "applies to "+names(objs, 4)))
 			}
 			add(sev, "TRS-PRIV-007", steps...)
 		case "ou":
@@ -137,7 +140,7 @@ func Build(c *checks.Ctx) []Path {
 				sev = checks.Critical
 			}
 			add(sev, "TRS-PRIV-007", who, right, o("OU "+a.Label),
-				e("lier une GPO ou modifier les objets : "+names(objs, 4), "link a GPO or modify objects: "+names(objs, 4)))
+				e("lier une GPO ou modifier les objets : "+names(objs, 4), "een GPO koppelen of de objecten wijzigen: "+names(objs, 4), "link a GPO or modify objects: "+names(objs, 4)))
 		}
 	}
 	// 2. Non-admin GPO editors on sensitive OUs (PRIV-011).
@@ -155,11 +158,11 @@ func Build(c *checks.Ctx) []Path {
 				continue // already shown above
 			}
 			steps := []Step{p(c.Ix.Name(sid, "en")), r("GPO edit"), o("GPO « " + g.DisplayName + " »"), r("liée à"), o("OU " + names(where, 3))}
-			steps[1].Text.FR = "modification de GPO"
-			steps[2].Text.EN = "GPO \"" + g.DisplayName + "\""
-			steps[3].Text.EN = "linked to"
+			steps[1].Text.FR, steps[1].Text.NL = "modification de GPO", "GPO wijzigen"
+			steps[2].tr("GPO \""+g.DisplayName+"\"", "GPO \""+g.DisplayName+"\"")
+			steps[3].tr("gekoppeld aan", "linked to")
 			if len(objs) > 0 {
-				steps = append(steps, e("s'applique à "+names(objs, 4), "applies to "+names(objs, 4)))
+				steps = append(steps, e("s'applique à "+names(objs, 4), "geldt voor "+names(objs, 4), "applies to "+names(objs, 4)))
 			}
 			add(checks.Critical, "TRS-PRIV-011", steps...)
 		}
@@ -180,10 +183,10 @@ func Build(c *checks.Ctx) []Path {
 			switch {
 			case pr != nil && isConnector(pr.SAM):
 				add(checks.High, "TRS-HYB-002", p(pr.SAM), r("DCSync"), o(c.Snap.Domain.DNSName),
-					e("hash de tous les comptes (attendu, à protéger comme un DC)", "hash of every account (expected, protect like a DC)"))
+					e("hash de tous les comptes (attendu, à protéger comme un DC)", "hash van alle accounts (verwacht, te beschermen als een DC)", "hash of every account (expected, protect like a DC)"))
 			case !expected(sid):
 				add(checks.Critical, "TRS-PRIV-006", p(c.Ix.Name(sid, "en")), r("DCSync"), o(c.Snap.Domain.DNSName),
-					e("hash de krbtgt et de tous les comptes", "hash of krbtgt and every account"))
+					e("hash de krbtgt et de tous les comptes", "hash van krbtgt en van alle accounts", "hash of krbtgt and every account"))
 			}
 		}
 	}
@@ -198,11 +201,11 @@ func Build(c *checks.Ctx) []Path {
 		}
 		if len(u.SPNs) > 0 && !strings.EqualFold(u.SAM, "krbtgt") {
 			add(checks.Critical, "TRS-PRIV-001", anyUser(), r("Kerberoasting (SPN)"), o(u.SAM), r("membre de"), o(priv))
-			out[len(out)-1].Steps[3].Text.EN = "member of"
+			out[len(out)-1].Steps[3].tr("lid van", "member of")
 		}
 		if u.Has(model.UACDontReqPreauth) {
 			add(checks.Critical, "TRS-PRIV-002", anyUser(), r("AS-REP roasting"), o(u.SAM), r("membre de"), o(priv))
-			out[len(out)-1].Steps[3].Text.EN = "member of"
+			out[len(out)-1].Steps[3].tr("lid van", "member of")
 		}
 	}
 	// 5. Delegations.
@@ -213,12 +216,12 @@ func Build(c *checks.Ctx) []Path {
 		name := strings.TrimSuffix(pc.SAM, "$")
 		if pc.Has(model.UACTrustedForDeleg) {
 			add(checks.Critical, "TRS-PRIV-003", o(name), r("délégation sans contrainte"),
-				e("TGT des comptes qui s'y connectent, dont un DC forcé (coercition)", "TGTs of connecting accounts, including a coerced DC"))
-			out[len(out)-1].Steps[1].Text.EN = "unconstrained delegation"
+				e("TGT des comptes qui s'y connectent, dont un DC forcé (coercition)", "TGT's van de accounts die verbinding maken, ook een gedwongen DC (coercion)", "TGTs of connecting accounts, including a coerced DC"))
+			out[len(out)-1].Steps[1].tr("onbeperkte delegatie", "unconstrained delegation")
 		}
 		for _, spn := range pc.AllowedToDelegateTo {
 			if dc, ok := dcOf(c, spn); ok && pc.Has(model.UACTrustedToAuthForDel) {
-				add(checks.Critical, "TRS-PRIV-004", o(name), r("S4U2Self + S4U2Proxy → "+spn), o(dc), e("usurpation d'un administrateur sur le DC", "impersonating an administrator on the DC"))
+				add(checks.Critical, "TRS-PRIV-004", o(name), r("S4U2Self + S4U2Proxy → "+spn), o(dc), e("usurpation d'un administrateur sur le DC", "imitatie van een beheerder op de DC", "impersonating an administrator on the DC"))
 				break
 			}
 		}
@@ -234,7 +237,7 @@ func Build(c *checks.Ctx) []Path {
 		for _, a := range sd.DACL {
 			if a.Allow() {
 				add(checks.Critical, "TRS-PRIV-005", p(c.Ix.Name(string(a.SID), "en")), r("RBCD"), o(strings.TrimSuffix(pc.SAM, "$")),
-					e("usurpation de n'importe quel utilisateur sur cette machine", "impersonating any user on this machine"))
+					e("usurpation de n'importe quel utilisateur sur cette machine", "imitatie van elke gebruiker op deze computer", "impersonating any user on this machine"))
 			}
 		}
 	}
@@ -245,12 +248,13 @@ func Build(c *checks.Ctx) []Path {
 		}
 		where, objs, _ := gpoTargets(g.GUID)
 		steps := []Step{anyUser(), r("lecture SYSVOL (cpassword)"), o("GPO « " + g.DisplayName + " »")}
-		steps[1].Text.EN, steps[2].Text.EN = "SYSVOL read (cpassword)", "GPO \""+g.DisplayName+"\""
+		steps[1].tr("SYSVOL lezen (cpassword)", "SYSVOL read (cpassword)")
+		steps[2].tr("GPO \""+g.DisplayName+"\"", "GPO \""+g.DisplayName+"\"")
 		acct := g.GPT.CPasswords[0].UserName
 		if len(objs) > 0 {
-			steps = append(steps, e("compte "+acct+" sur "+names(objs, 4), "account "+acct+" on "+names(objs, 4)))
+			steps = append(steps, e("compte "+acct+" sur "+names(objs, 4), "account "+acct+" op "+names(objs, 4), "account "+acct+" on "+names(objs, 4)))
 		} else if len(where) == 0 {
-			steps = append(steps, e("compte "+acct, "account "+acct))
+			steps = append(steps, e("compte "+acct, "account "+acct, "account "+acct))
 		}
 		add(checks.Critical, "TRS-GPO-003", steps...)
 	}

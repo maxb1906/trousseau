@@ -37,7 +37,8 @@ func TestCatalogue(t *testing.T) {
 		t.Fatalf("%d checks", len(all))
 	}
 	for _, c := range all {
-		if !strings.HasPrefix(c.ID, "TRS-"+c.Family+"-") || c.Title.FR == "" || c.Title.EN == "" || c.Summary.FR == "" || c.Summary.EN == "" || c.Run == nil {
+		if !strings.HasPrefix(c.ID, "TRS-"+c.Family+"-") || c.Title.FR == "" || c.Title.EN == "" || c.Summary.FR == "" || c.Summary.EN == "" || c.Run == nil ||
+			c.Title.NL == "" || c.Summary.NL == "" || (c.Remediation.FR != "" && c.Remediation.NL == "") {
 			t.Errorf("%s incomplete", c.ID)
 		}
 		if c.Effort < 1 || c.Effort > 3 || Rank(c.Severity) == 0 {
@@ -122,6 +123,22 @@ func TestNotEvaluable(t *testing.T) {
 	for _, id := range []string{"TRS-PRIV-006", "TRS-PRIV-007", "TRS-PRIV-011", "TRS-GPO-003", "TRS-GPO-004", "TRS-GPO-005", "TRS-GPO-006"} {
 		if m[id].Status != NotEvaluable || m[id].Note.FR == "" {
 			t.Errorf("%s: %s", id, m[id].Status)
+		}
+	}
+}
+
+// TestDutch: every text produced on both labs exists in Dutch.
+func TestDutch(t *testing.T) {
+	for _, vuln := range []bool{true, false} {
+		for id, r := range evalLab(t, vuln) {
+			if r.Note.FR != "" && r.Note.NL == "" {
+				t.Errorf("%s: note without nl: %s", id, r.Note.FR)
+			}
+			for _, f := range r.Findings {
+				if f.Message.FR != "" && f.Message.NL == "" {
+					t.Errorf("%s: message without nl: %s", id, f.Message.FR)
+				}
+			}
 		}
 	}
 }

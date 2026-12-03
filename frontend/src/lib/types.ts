@@ -1,5 +1,5 @@
 // Mirrors of the Go JSON structures (internal/report, internal/gporesolve, internal/aplomb).
-export type T = { fr: string; en: string }
+export type T = { fr: string; nl?: string; en: string }
 export type Counts = { pass: number; fail: number; not_evaluable: number; info: number; critical: number; high: number; medium: number; low: number }
 export type Family = { family: string; score: number; grade: string; counts: Counts }
 export type Score = { score: number; raw_score: number; grade: string; capped: boolean; coverage: number; counts: Counts; families: Family[] }

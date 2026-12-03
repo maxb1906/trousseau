@@ -19,7 +19,7 @@ func TestOfflineAudit(t *testing.T) {
 	dir := t.TempDir()
 	code, out, errs := runCLI(t, "--lang", "en", "audit", "--inventaire", "../../testdata/lab-vulnerable.json",
 		"--aplomb", "../../testdata/aplomb-pc-001.json", "--out", dir)
-	if code != 0 {
+	if code != 2 { // contrat v2 : défauts critiques sur le lab vulnérable
 		t.Fatalf("code %d: %s", code, errs)
 	}
 	if !strings.Contains(out, "lab.local: score 0/100, grade E") {
@@ -40,10 +40,17 @@ func TestEffectiveCLI(t *testing.T) {
 	if code != 0 || !strings.Contains(out, "1. Securite-Globale") || !strings.Contains(out, "héritage bloqué (lab.local)") {
 		t.Fatalf("%d %s", code, out)
 	}
-	if code, _, _ := runCLI(t, "gpo-effectives", "NOPE", "--inventaire", "../../testdata/lab-vulnerable.json"); code != 1 {
+	if code, _, _ := runCLI(t, "gpo-effectives", "NOPE", "--inventaire", "../../testdata/lab-vulnerable.json"); code != 3 {
 		t.Fatal("unknown computer")
 	}
-	if code, _, _ := runCLI(t, "frobnicate"); code != 2 {
+	if code, _, _ := runCLI(t, "frobnicate"); code != 7 {
 		t.Fatal("unknown command")
+	}
+}
+
+func TestCleanAuditExit(t *testing.T) {
+	code, out, errs := runCLI(t, "--lang", "nl", "audit", "--inventaire", "../../testdata/lab-clean.json", "--out", t.TempDir())
+	if code > 1 || !strings.Contains(out, "beoordeling") {
+		t.Fatalf("code %d: %s %s", code, out, errs)
 	}
 }

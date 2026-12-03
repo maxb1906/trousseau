@@ -8,6 +8,10 @@
 //	trousseau gpo-effectives <ordinateur>
 //	trousseau export [--out inventaire.json]
 //	trousseau controles
+//	trousseau suite info|run …   (contrat v2 des consoles, voir socle/CONTRACT.md)
+//
+// Codes de sortie (contrat v2) : 0 OK, 1 avertissements, 2 défauts critiques
+// ou élevés, 3 erreur, 4 interrompu, 7 mauvaise utilisation.
 package main
 
 import (
@@ -22,6 +26,8 @@ import (
 	"runtime/debug"
 	"sort"
 	"strings"
+
+	"github.com/maxb1906/socle/v2/suite"
 
 	"github.com/maxb1906/trousseau/internal/checks"
 	"github.com/maxb1906/trousseau/internal/engine"
@@ -46,7 +52,10 @@ func (e *env) T(key string, pairs ...string) string { return i18n.S(e.lang, key,
 
 func (e *env) fail(err error) int {
 	fmt.Fprintln(e.stderr, e.T("cli.error", "error", err.Error()))
-	return 1
+	if errors.Is(err, context.Canceled) || errors.Is(err, context.DeadlineExceeded) {
+		return suite.ExitInterrupted
+	}
+	return suite.ExitError
 }
 
 // guiShown: the window opened, the console was released (no pause at exit).
@@ -54,12 +63,16 @@ var guiShown bool
 
 func main() {
 	engine.Version = version
+	// Mode suite (consoles) : jamais d'interface ni de pause.
+	if suite.IsSuiteCommand(os.Args[1:]) {
+		os.Exit(runSuite(os.Args[2:]))
+	}
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
 	code := func() (code int) {
 		defer func() {
 			if r := recover(); r != nil {
 				fmt.Fprintf(os.Stderr, "panic: %v\n%s\n", r, debug.Stack())
-				code = 3
+				code = suite.ExitError
 			}
 			if winutil.LaunchedAlone() && !guiShown {
 				fmt.Fprintln(os.Stderr)
@@ -113,7 +126,7 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) int {
 	if !ok {
 		fmt.Fprintln(stderr, e.T("cli.unknown_command", "command", name))
 		usage(e, stderr)
-		return 2
+		return suite.ExitUsage
 	}
 	return c(e, args)
 }
@@ -172,7 +185,7 @@ func (f *flags) parse(e *env, args []string) (int, bool) {
 	}
 	fmt.Fprintln(e.stderr, e.T("cli.error", "error", err.Error()))
 	f.help(e, e.stderr)
-	return 2, false
+	return suite.ExitUsage, false
 }
 
 func (f *flags) help(e *env, w io.Writer) {
@@ -247,7 +260,25 @@ func cmdAudit(e *env, args []string) int {
 	if winutil.LaunchedAlone() {
 		winutil.Open(files.HTML)
 	}
-	return 0
+	return auditExit(r)
+}
+
+// auditExit : codes de sortie du contrat v2 (0 aucun défaut, 1 défauts
+// moyens seulement, 2 au moins un défaut critique ou élevé).
+func auditExit(r *report.Report) int {
+	code := suite.ExitOK
+	for _, x := range r.Results {
+		if x.Status != "fail" {
+			continue
+		}
+		switch x.Severity {
+		case "critical", "high":
+			return suite.ExitFail
+		default:
+			code = suite.ExitWarn
+		}
+	}
+	return code
 }
 
 func summary(e *env, r *report.Report) {

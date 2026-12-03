@@ -31,6 +31,8 @@ lancer la collecte et de parcourir les résultats, les chemins d'élévation, le
 le pont Aplomb et l'inventaire. Elle permet aussi d'enregistrer les rapports.
 
 Si le runtime WebView2 est absent, ce qui est fréquent sur Windows Server, l'audit se lance en console.
+Le profil WebView2 est créé dans `%TEMP%\trousseau-webview2\<pid>` et supprimé à la fermeture : rien ne reste sur
+la machine auditée (exception assumée à la règle « `<outil>-data` » du contrat des suites).
 
 ```
 trousseau audit [--dc dc01.lab.local] [--lent] [--out dossier] [--aplomb rapport-aplomb.json] [--lang fr|nl|en]

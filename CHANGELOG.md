@@ -1,6 +1,17 @@
 # Changelog
 
-## 1.0.0 — 2026-11-27 (à valider sur le lab)
+## 1.0.0 — réorganisation des suites (décembre 2026, première publication)
+
+- Outil de la suite d'audit **Géomètre** : sous-commande `suite` (contrat v2 du socle, `trousseau suite
+  info|run`), profil `rapide` (portée domaine, une fois depuis la console), analyse hors ligne par le
+  paramètre `inventaire` ; conformité vérifiée par le kit du socle (`TestSuiteConformance`, `suitecheck`).
+- **Néerlandais** : interface, rapports, 37 contrôles, constats, chemins d'élévation et pont Aplomb.
+- **Codes de sortie du contrat v2** : 0 / 1 / 2 selon les défauts de l'audit (auparavant toujours 0),
+  3 erreur (auparavant 1), 7 mauvaise utilisation (auparavant 2), 4 interrompu.
+- Exe Windows amd64 **et arm64** ; CI GitHub (tests Linux/Windows, build, fumée Windows, suitecheck) et
+  release GoReleaser (`trousseau_<version>_windows_<arch>.zip` + `SHA256SUMS`).
+
+## Développement initial — 2026-11-27 (jalons M0 à M6, non publié)
 
 - Collecte en lecture seule : bind Kerberos SSPI (LDAPS/StartTLS avec liaison de canal, LDAP en repli),
   recherche paginée, récupération par plage, SD_FLAGS sans SACL, garde contre les attributs secrets.

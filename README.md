@@ -2,11 +2,15 @@
 
 > **Qui détient quelles clés du domaine, et lesquelles traînent sous le paillasson ?**
 
+**Outil de la suite d'audit [Géomètre](https://github.com/maxb1906/geometre)** (Arpent, Aplomb, Trousseau, Relevé,
+Cadastre) : la console Géomètre le lance une fois par domaine dans le **Bilan domaine**, puis Aplomb sur les
+contrôleurs de domaine et Arpent.
+
 Trousseau audite **en lecture seule** un domaine Active Directory et son lien hybride Entra ID, depuis
 n'importe quel poste joint au domaine, avec le **compte utilisateur standard** de la session. Il s'agit
 d'un exécutable Windows portable qui embarque une interface graphique (Wails) et une ligne de commande.
 
-[English version](README.en.md)
+**Français** · [English](README.en.md) · [Nederlands](README.nl.md)
 
 ## Principes
 
@@ -29,12 +33,15 @@ le pont Aplomb et l'inventaire. Elle permet aussi d'enregistrer les rapports.
 Si le runtime WebView2 est absent, ce qui est fréquent sur Windows Server, l'audit se lance en console.
 
 ```
-trousseau audit [--dc dc01.lab.local] [--lent] [--out dossier] [--aplomb rapport-aplomb.json] [--lang en]
+trousseau audit [--dc dc01.lab.local] [--lent] [--out dossier] [--aplomb rapport-aplomb.json] [--lang fr|nl|en]
 trousseau audit --inventaire inventaire.json      # analyse hors ligne d'un inventaire déjà collecté
 trousseau gpo-effectives PC-001                   # GPO appliquées à un ordinateur, dans l'ordre de priorité
 trousseau export --out inventaire.json            # inventaire brut, sans contrôles
 trousseau controles                               # catalogue des 37 contrôles
+trousseau suite info --json                       # contrat des consoles (voir plus bas)
 ```
+
+Interface, rapports et constats en **français, néerlandais et anglais**.
 
 Seuils réglables : `--dormance 90`, `--krbtgt 180`, `--mdp-ancien 365`, `--sso 30`.
 
@@ -50,6 +57,29 @@ l'énumération LDAP : prévenez l'équipe sécurité avant l'audit.
 - `.md` : résumé.
 - `-inventaire.json` : instantané brut. Il permet de relancer l'analyse plus tard, sur n'importe quelle
   machine, y compris sous Linux.
+
+### Codes de sortie (contrat v2 des suites)
+
+| Code | Sens |
+|---|---|
+| 0 | Aucun contrôle en défaut |
+| 1 | Défauts de gravité moyenne uniquement |
+| 2 | Au moins un défaut critique ou élevé |
+| 3 | Erreur d'exécution (DC injoignable, inventaire illisible…) |
+| 4 | Interrompu |
+| 7 | Mauvaise utilisation (commande ou option inconnue) |
+
+### Mode suite (console Géomètre)
+
+`trousseau suite run --profile rapide --out … --data …` : profil unique `rapide`, portée **domaine**, exécuté
+**une fois depuis la console** (poste joint au domaine, compte standard) ; l'autorisation d'audit est l'écran
+de confirmation de la console. Paramètres : `dc`, `domaine`, `lent`, `sysvol`, `aplomb`, seuils (`dormance`,
+`krbtgt`, `mdp_ancien`, `sso`) et `inventaire` (analyse hors ligne d'un export). Le dossier de sortie reçoit
+`result.json` (un point d'attention par contrôle en défaut, une lacune par contrôle non évaluable, score),
+les rapports HTML, JSON et Markdown et l'inventaire brut.
+
+L'inventaire (`trousseau export`) sert aussi à la console pour **choisir les cibles** :
+`geometre targets import trousseau inventaire.json --ou "OU=Postes"`.
 
 ## Contrôles
 
@@ -74,13 +104,15 @@ l'énumération LDAP : prévenez l'équipe sécurité avant l'audit.
 ## Compilation (devbox Linux)
 
 ```
-make test          # tests Go (parseurs, contrôles, rapports, liaisons GUI) à partir de testdata/
-make windows       # dist/trousseau.exe : frontend Svelte + icône/manifeste + balises Wails
+make test          # tests Go (parseurs, contrôles, rapports, liaisons GUI, contrat suite) à partir de testdata/
+make vet           # go vet Linux et Windows (amd64, arm64)
+make build-all     # dist/trousseau-windows-{amd64,arm64}.exe : frontend Svelte + icône/manifeste + balises Wails
 make cli           # exe ligne de commande seule (sans Node.js)
 make fixtures      # régénère testdata/ (domaines de lab synthétiques)
 ```
 
-Prérequis : Go 1.27 et Node.js LTS (pour `make windows`). Le code propre à Windows (SSPI, DsGetDcName,
+Prérequis : Go 1.27 et Node.js LTS (pour `make build-all`). Code commun de la suite : module
+[`github.com/maxb1906/socle/v2`](https://github.com/maxb1906/socle) (contrat des consoles). Le code propre à Windows (SSPI, DsGetDcName,
 ACL NTFS, WebView2) est isolé derrière des balises de build. Tout le reste se teste sous Linux.
 
 Recette sur le lab Windows : [docs/recette-lab.md](docs/recette-lab.md).

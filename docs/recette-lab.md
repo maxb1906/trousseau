@@ -69,7 +69,21 @@ Préparation : copier `dist/trousseau.exe` sur le poste client joint, puis ouvri
 - [ ] Double-clic sur `trousseau.exe` : la fenêtre s'ouvre et la console disparaît.
 - [ ] Test de lancement automatisable : `trousseau.exe gui --smoke` ferme la fenêtre dès qu'elle est prête
       (code 0).
-- [ ] Le changement de langue FR/EN met à jour l'interface et le rapport.
+- [ ] Le changement de langue FR/NL/EN met à jour l'interface et le rapport (relire le néerlandais).
 - [ ] Sur Windows Server sans WebView2 : message de repli, puis audit en console.
 - [ ] Le profil WebView2 est créé sous `%TEMP%\trousseau-webview2\<pid>` puis supprimé à la fermeture.
 - [ ] Rapport HTML relu et signature du binaire (non faite : aucun certificat disponible).
+
+## Suite Géomètre (réorganisation, contrat v2)
+
+- [ ] `trousseau.exe suite info --json` : contrat 2, profil `rapide`, portée `domaine`.
+- [ ] Depuis le bundle `geometre-suite` (ou `suite-complete`), sur le poste client joint au domaine :
+      `geometre tools --verify` montre Trousseau « prêt » (amd64 et arm64).
+- [ ] `geometre run --profile bilan-domaine --target DC01` : écran de confirmation (empreinte LDAP signalée),
+      Trousseau exécuté **une seule fois** depuis la console, puis Aplomb (profil `dc`) sur DC01 et Arpent ;
+      la synthèse du dossier reprend le score, les contrôles en défaut et les « non évaluables ».
+- [ ] `trousseau export --out inv.json` puis `geometre targets import trousseau inv.json --ou "OU=Postes"` :
+      seuls les ordinateurs Windows actifs de l'OU sont proposés.
+- [ ] Codes de sortie : `trousseau audit` renvoie 2 sur le lab vulnérable, 0 ou 1 sur un domaine propre ;
+      `trousseau frobnicate` renvoie 7 ; DC injoignable (`--dc nope.invalid`) renvoie 3.
+- [ ] Exe arm64 sur un poste Windows 11 ARM joint : collecte et interface identiques à amd64.

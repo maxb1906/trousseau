@@ -1,0 +1,104 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: gofmt
+        if: runner.os == 'Linux'
+        run: make fmt-check
+      - name: go.mod à jour (go mod tidy)
+        if: runner.os == 'Linux'
+        run: go mod tidy -diff
+      - run: go vet ./...
+      - name: go vet (GOOS=windows)
+        if: runner.os == 'Linux'
+        run: GOOS=windows go vet -tags desktop,production ./...
+      # Comprend TestSuiteConformance (kit du socle, analyse hors ligne du lab).
+      - run: go test ./...
+
+  build:
+    name: Build (compilation croisée)
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: make build-all
+      - name: SHA-256
+        run: cd dist && sha256sum * > SHA256SUMS && cat SHA256SUMS
+      - uses: actions/upload-artifact@v7
+        with:
+          name: trousseau-binaries
+          path: dist/
+          if-no-files-found: error
+      - name: Vérification de la configuration GoReleaser (à blanc)
+        uses: goreleaser/goreleaser-action@v7
+        with:
+          version: "v2.20.1"
+          args: release --snapshot --clean --skip=publish
+
+  smoke-windows:
+    name: Exe Windows (hors domaine)
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - uses: actions/download-artifact@v8
+        with:
+          name: trousseau-binaries
+          path: dist
+      - name: Version, catalogue, mauvaise utilisation, analyse hors ligne
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          $exe = "./dist/trousseau-windows-amd64.exe"
+          & $exe version; if ($LASTEXITCODE -ne 0) { exit 1 }
+          & $exe controles; if ($LASTEXITCODE -ne 0) { exit 1 }
+          & $exe frobnicate; if ($LASTEXITCODE -ne 7) { Write-Error "code $LASTEXITCODE au lieu de 7"; exit 1 }
+          & $exe --lang nl audit --inventaire testdata/lab-vulnerable.json --out "$env:RUNNER_TEMP\rapport"
+          if ($LASTEXITCODE -ne 2) { Write-Error "code $LASTEXITCODE au lieu de 2"; exit 1 }
+          if (-not (Get-ChildItem "$env:RUNNER_TEMP\rapport\trousseau-*.html")) { Write-Error "rapport absent"; exit 1 }
+          exit 0
+      - name: Interface graphique (fenêtre WebView2, fermeture dès qu'elle est prête)
+        shell: pwsh
+        timeout-minutes: 3
+        run: |
+          & ./dist/trousseau-windows-amd64.exe gui --smoke
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Kit de conformité de la suite (suitecheck, exécution réelle)
+        shell: pwsh
+        run: |
+          '{"inventaire": "' + ((Resolve-Path testdata/lab-vulnerable.json).Path -replace '\\','\\') + '"}' | Set-Content suite-params.json
+          go run github.com/maxb1906/socle/v2/cmd/suitecheck -tool trousseau -params suite-params.json -- ./dist/trousseau-windows-amd64.exe

@@ -36,7 +36,7 @@ func TestOfflineAudit(t *testing.T) {
 }
 
 func TestEffectiveCLI(t *testing.T) {
-	code, out, _ := runCLI(t, "gpo-effectives", "PC-001", "--inventaire", "../../testdata/lab-vulnerable.json")
+	code, out, _ := runCLI(t, "--lang", "fr", "gpo-effectives", "PC-001", "--inventaire", "../../testdata/lab-vulnerable.json")
 	if code != 0 || !strings.Contains(out, "1. Securite-Globale") || !strings.Contains(out, "héritage bloqué (lab.local)") {
 		t.Fatalf("%d %s", code, out)
 	}

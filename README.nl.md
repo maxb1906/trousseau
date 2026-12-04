@@ -36,7 +36,7 @@ de ruwe inventaris (offline opnieuw te analyseren, en door de console te importe
 Afsluitcodes (contract v2 van de suites): 0 geen mislukte controle · 1 alleen gemiddelde fouten · 2 minstens één
 kritieke of hoge fout · 3 uitvoeringsfout · 4 onderbroken · 7 verkeerd gebruik.
 
-37 controles in vier families: PRIV (escalatiepaden), HYG (hygiëne), GPO (GPO en SYSVOL), HYB (hybride
-koppeling). `mapping/aplomb.yaml` koppelt de 57 regels van Aplomb aan de GPO-instellingen die ze corrigeren.
+47 controles in zes families: PRIV (escalatiepaden), HYG (hygiëne), GPO (GPO en SYSVOL), HYB (hybride
+koppeling), PKI (AD CS, ESC1 tot ESC8) en TIER (beheer per tier). `mapping/aplomb.yaml` koppelt de 57 regels van Aplomb aan de GPO-instellingen die ze corrigeren.
 
 Compileren: `make test vet`, daarna `make build-all`. Licentie: GPL-3.0.

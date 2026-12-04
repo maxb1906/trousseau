@@ -39,6 +39,9 @@ type Snapshot struct {
 	SchemaGUIDs    map[string]string `json:"schema_guids,omitempty"`
 	ExtendedRights map[string]string `json:"extended_rights,omitempty"`
 
+	// PKI is AD CS as published in the configuration partition (nil: not read).
+	PKI *PKI `json:"pki,omitempty"`
+
 	// Netlogon lists the scripts found in the NETLOGON share.
 	Netlogon *Share `json:"netlogon,omitempty"`
 
@@ -124,6 +127,10 @@ type User struct {
 	DisplayName string `json:"display_name,omitempty"`
 	// SyncAnchor is true when mS-DS-ConsistencyGuid is set (Entra Connect anchor).
 	SyncAnchor bool `json:"sync_anchor,omitempty"`
+	// Workstations is userWorkstations (logon restricted to these computers).
+	Workstations string `json:"workstations,omitempty"`
+	// Silo is msDS-AssignedAuthNPolicySilo (authentication policy silo DN).
+	Silo string `json:"silo,omitempty"`
 }
 
 // Computer is a computer account.
@@ -311,6 +318,7 @@ const (
 	GapAdminSD    = "admin_sd_holder"
 	GapSD         = "security_descriptors"
 	GapTrusts     = "trusts"
+	GapPKI        = "pki"
 )
 
 // userAccountControl flags.

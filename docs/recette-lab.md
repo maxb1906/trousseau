@@ -87,3 +87,11 @@ Préparation : copier `dist/trousseau.exe` sur le poste client joint, puis ouvri
 - [ ] Codes de sortie : `trousseau audit` renvoie 2 sur le lab vulnérable, 0 ou 1 sur un domaine propre ;
       `trousseau frobnicate` renvoie 7 ; DC injoignable (`--dc nope.invalid`) renvoie 3.
 - [ ] Exe arm64 sur un poste Windows 11 ARM joint : collecte et interface identiques à amd64.
+
+## Pistes — AD CS et niveaux (lot geometre, 2026-12)
+- [ ] Lab ADCS (AC d'entreprise sur un serveur membre) : modèle dupliqué de « Utilisateur » avec « Fournir dans la demande » et inscription Utilisateurs du domaine → TRS-PKI-001 ; même modèle avec approbation du gestionnaire → plus de constat.
+- [ ] Modèle « Agent d'inscription » ouvert aux Utilisateurs du domaine → TRS-PKI-003 ; ACE « Écriture » des Utilisateurs authentifiés sur un modèle → TRS-PKI-004.
+- [ ] Compte standard : les descripteurs des modèles sont lus (sinon « non évaluable », jamais « conforme »).
+- [ ] Inscription web installée : TRS-PKI-007 donne l'URL `http://<ac>/certsrv/` ; confirmer avec la sonde Arpent.
+- [ ] TRS-TIER-003 : GPO « Interdire l'ouverture d'une session locale » pour Admins du domaine liée à l'OU des postes → conforme ; liée seulement à l'OU Domain Controllers → en défaut.
+- [ ] Domaine sans AD CS : TRS-PKI-* conformes avec la note « aucune autorité de certification ».

@@ -65,7 +65,7 @@ const (
 )
 
 // Families in report order.
-var Families = []string{"PRIV", "HYG", "GPO", "HYB"}
+var Families = []string{"PRIV", "HYG", "GPO", "HYB", "PKI", "TIER"}
 
 // Evidence is a raw value read in the directory or SYSVOL.
 type Evidence struct {

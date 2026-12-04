@@ -39,7 +39,7 @@ trousseau audit [--dc dc01.lab.local] [--lent] [--out dossier] [--aplomb rapport
 trousseau audit --inventaire inventaire.json      # analyse hors ligne d'un inventaire déjà collecté
 trousseau gpo-effectives PC-001                   # GPO appliquées à un ordinateur, dans l'ordre de priorité
 trousseau export --out inventaire.json            # inventaire brut, sans contrôles
-trousseau controles                               # catalogue des 37 contrôles
+trousseau controles                               # catalogue des 47 contrôles
 trousseau suite info --json                       # contrat des consoles (voir plus bas)
 ```
 
@@ -91,6 +91,8 @@ L'inventaire (`trousseau export`) sert aussi à la console pour **choisir les ci
 | HYG (14) | Admins dormants, mots de passe sans expiration, PASSWD_NOTREQD, mots de passe anciens, krbtgt, politique de mot de passe, PSO, OS obsolètes, objets dormants, Protected Users, LAPS, niveaux fonctionnels et Corbeille, approbations, pré-Windows 2000 |
 | GPO (6) | GPO non liées, GPO incohérentes AD/SYSVOL, cpassword, scripts modifiables, identifiants en clair, paramètres de sécurité (signature LDAP/SMB, NTLM, LM, droits) |
 | HYB (6) | Entra Connect / Cloud Sync, droits du connecteur, serveur de niveau 0, clé et ACL d'AZUREADSSOACC, admins synchronisés |
+| PKI (7) | AD CS : ESC1 (sujet fourni), ESC2 (tout usage), ESC3 (agent d'inscription), ESC4 (modèle modifiable), ESC5 (objets PKI), ESC6/7 (à vérifier sur l'AC, non lisible en LDAP), ESC8 (inscription web à confirmer par Arpent) |
+| TIER (3) | comptes de niveau 0 non restreints, utilisés dans des groupes métier, ouverture de session non interdite sur les postes et serveurs |
 
 ## Pont avec Aplomb
 

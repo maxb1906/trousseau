@@ -85,7 +85,7 @@
 <div class="row wrap" style="margin-bottom:10px">
   <select bind:value={family} style="width:auto">
     <option value="">{t('gui.filter.all_families')}</option>
-    {#each ['PRIV', 'HYG', 'GPO', 'HYB'] as f}<option value={f}>{f} — {t('family.' + f)}</option>{/each}
+    {#each ['PRIV', 'HYG', 'GPO', 'HYB', 'PKI', 'TIER'] as f}<option value={f}>{f} — {t('family.' + f)}</option>{/each}
   </select>
   <select bind:value={status} style="width:auto">
     <option value="">{t('report.filter.all')}</option>

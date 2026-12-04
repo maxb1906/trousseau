@@ -778,7 +778,17 @@
       "file": "Machine/Registry.pol"
      }
     ],
-    "files": 3
+    "privileges": {
+     "SeDenyInteractiveLogonRight": [
+      "*S-1-5-21-1111111111-2222222222-3333333333-512",
+      "*S-1-5-21-1111111111-2222222222-3333333333-519"
+     ],
+     "SeDenyRemoteInteractiveLogonRight": [
+      "*S-1-5-21-1111111111-2222222222-3333333333-512",
+      "*S-1-5-21-1111111111-2222222222-3333333333-519"
+     ]
+    },
+    "files": 4
    }
   },
   {
@@ -959,6 +969,101 @@
   "1131f6aa-9c07-11d1-f79f-00c04fc2dcd2": "Replicating Directory Changes",
   "1131f6ad-9c07-11d1-f79f-00c04fc2dcd2": "Replicating Directory Changes All",
   "edacfd8f-ffb3-11d1-b41d-00a0c968f939": "Apply Group Policy"
+ },
+ "pki": {
+  "present": true,
+  "container": {
+   "dn": "CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local",
+   "sd": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAADHNTpCjmt0hFWhrsYAAgAAAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GAAIAAAQAkAAFAAAAAAAUAP8BDwABAQAAAAAABRIAAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgACAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgcCAAAAABgAvwEOAAECAAAAAAAFIAAAACACAAAAABQAlAACAAEBAAAAAAAFCwAAAA=="
+  },
+  "templates_container": {
+   "dn": "CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local",
+   "sd": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAADHNTpCjmt0hFWhrsYAAgAAAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GAAIAAAQAkAAFAAAAAAAUAP8BDwABAQAAAAAABRIAAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgACAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgcCAAAAABgAvwEOAAECAAAAAAAFIAAAACACAAAAABQAlAACAAEBAAAAAAAFCwAAAA=="
+  },
+  "ntauth": {
+   "dn": "CN=NTAuthCertificates,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local",
+   "sd": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAADHNTpCjmt0hFWhrsYAAgAAAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GAAIAAAQAkAAFAAAAAAAUAP8BDwABAQAAAAAABRIAAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgACAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgcCAAAAABgAvwEOAAECAAAAAAAFIAAAACACAAAAABQAlAACAAEBAAAAAAAFCwAAAA=="
+  },
+  "cas": [
+   {
+    "dn": "CN=LAB-CA,CN=Enrollment Services,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local",
+    "sd": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAADHNTpCjmt0hFWhrsYAAgAAAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GAAIAAAQAkAAFAAAAAAAUAP8BDwABAQAAAAAABRIAAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgACAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgcCAAAAABgAvwEOAAECAAAAAAAFIAAAACACAAAAABQAlAACAAEBAAAAAAAFCwAAAA==",
+    "name": "LAB-CA",
+    "dns_host_name": "pki.lab.local",
+    "templates": [
+     "User",
+     "UtilisateurSAN",
+     "Agent",
+     "WebServer",
+     "Ouvert"
+    ]
+   }
+  ],
+  "certificate_templates": [
+   {
+    "dn": "CN=User,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local",
+    "sd": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAADHNTpCjmt0hFWhrsYAAgAAAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GAAIAAAQAyAAGAAAAAAAUAP8BDwABAQAAAAAABRIAAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgACAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgcCAAAAABgAvwEOAAECAAAAAAAFIAAAACACAAAAABQAlAACAAEBAAAAAAAFCwAAAAUAOAAAAQAAAQAAAGjJEA77eNIRkNQAwE953FUBBQAAAAAABRUAAADHNTpCjmt0hFWhrsYBAgAA",
+    "name": "User",
+    "schema_version": 1,
+    "name_flag": -1509949440,
+    "enrollment_flag": 0,
+    "ra_signatures": 0,
+    "ekus": [
+     "1.3.6.1.4.1.311.10.3.4",
+     "1.3.6.1.5.5.7.3.4",
+     "1.3.6.1.5.5.7.3.2"
+    ]
+   },
+   {
+    "dn": "CN=UtilisateurSAN,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local",
+    "sd": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAADHNTpCjmt0hFWhrsYAAgAAAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GAAIAAAQAyAAGAAAAAAAUAP8BDwABAQAAAAAABRIAAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgACAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgcCAAAAABgAvwEOAAECAAAAAAAFIAAAACACAAAAABQAlAACAAEBAAAAAAAFCwAAAAUAOAAAAQAAAQAAAGjJEA77eNIRkNQAwE953FUBBQAAAAAABRUAAADHNTpCjmt0hFWhrsYBAgAA",
+    "name": "UtilisateurSAN",
+    "display_name": "Utilisateur (SAN)",
+    "schema_version": 2,
+    "name_flag": 1,
+    "enrollment_flag": 2,
+    "ra_signatures": 0,
+    "app_policies": [
+     "1.3.6.1.5.5.7.3.2"
+    ]
+   },
+   {
+    "dn": "CN=Agent,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local",
+    "sd": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAADHNTpCjmt0hFWhrsYAAgAAAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GAAIAAAQAyAAGAAAAAAAUAP8BDwABAQAAAAAABRIAAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgACAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgcCAAAAABgAvwEOAAECAAAAAAAFIAAAACACAAAAABQAlAACAAEBAAAAAAAFCwAAAAUAOAAAAQAAAQAAAGjJEA77eNIRkNQAwE953FUBBQAAAAAABRUAAADHNTpCjmt0hFWhrsYAAgAA",
+    "name": "Agent",
+    "schema_version": 2,
+    "name_flag": 0,
+    "enrollment_flag": 0,
+    "ra_signatures": 0,
+    "app_policies": [
+     "1.3.6.1.4.1.311.20.2.1"
+    ]
+   },
+   {
+    "dn": "CN=WebServer,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local",
+    "sd": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAADHNTpCjmt0hFWhrsYAAgAAAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GAAIAAAQAyAAGAAAAAAAUAP8BDwABAQAAAAAABRIAAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgACAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgcCAAAAABgAvwEOAAECAAAAAAAFIAAAACACAAAAABQAlAACAAEBAAAAAAAFCwAAAAUAOAAAAQAAAQAAAGjJEA77eNIRkNQAwE953FUBBQAAAAAABRUAAADHNTpCjmt0hFWhrsYAAgAA",
+    "name": "WebServer",
+    "schema_version": 1,
+    "name_flag": 1,
+    "enrollment_flag": 0,
+    "ra_signatures": 0,
+    "ekus": [
+     "1.3.6.1.5.5.7.3.1"
+    ]
+   },
+   {
+    "dn": "CN=Ouvert,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local",
+    "sd": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAADHNTpCjmt0hFWhrsYAAgAAAQUAAAAAAAUVAAAAxzU6Qo5rdIRVoa7GAAIAAAQAyAAGAAAAAAAUAP8BDwABAQAAAAAABRIAAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgACAAAAACQA/wEPAAEFAAAAAAAFFQAAAMc1OkKOa3SEVaGuxgcCAAAAABgAvwEOAAECAAAAAAAFIAAAACACAAAAABQAlAACAAEBAAAAAAAFCwAAAAUAOAAAAQAAAQAAAGjJEA77eNIRkNQAwE953FUBBQAAAAAABRUAAADHNTpCjmt0hFWhrsYAAgAA",
+    "name": "Ouvert",
+    "schema_version": 2,
+    "name_flag": 0,
+    "enrollment_flag": 0,
+    "ra_signatures": 0,
+    "app_policies": [
+     "1.3.6.1.5.5.7.3.1"
+    ]
+   }
+  ]
  },
  "netlogon": {
   "path": "\\\\lab.local\\NETLOGON",

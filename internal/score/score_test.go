@@ -9,7 +9,7 @@ import (
 
 func TestScore(t *testing.T) {
 	v := Compute(checks.Evaluate(checks.NewCtx(testlab.Vulnerable().Snapshot, checks.Options{})))
-	if v.Score >= 40 || v.Grade != "E" || len(v.Families) != 4 || v.Counts.Critical == 0 {
+	if v.Score >= 40 || v.Grade != "E" || len(v.Families) != 6 || v.Counts.Critical == 0 {
 		t.Fatalf("vulnerable: %+v", v)
 	}
 	c := Compute(checks.Evaluate(checks.NewCtx(testlab.Clean().Snapshot, checks.Options{})))

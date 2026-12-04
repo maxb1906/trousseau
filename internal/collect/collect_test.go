@@ -52,6 +52,7 @@ func TestRun(t *testing.T) {
 	nc := "DC=lab,DC=local"
 	cfg := "CN=Configuration," + nc
 	dom := "S-1-5-21-1-2-3"
+	pks := "CN=Public Key Services,CN=Services," + cfg
 	sd, _ := secdesc.Marshal(&secdesc.SD{Owner: secdesc.SID(dom + "-512"), DACL: []secdesc.ACE{{Mask: secdesc.FullControl, SID: secdesc.LocalSystem}}})
 	guid, _ := secdesc.MarshalGUID(secdesc.GUIDAttrMember)
 	d := &fakeDir{data: map[string][]*ldapx.Entry{
@@ -86,6 +87,12 @@ func TestRun(t *testing.T) {
 		strings.ToLower("CN=Recycle Bin Feature,CN=Optional Features,CN=Directory Service,CN=Windows NT,CN=Services,"+cfg) + "|(objectClass=*)": {
 			entry("CN=Recycle Bin Feature", "msDS-EnabledFeatureBL", "CN=NTDS Settings")},
 		strings.ToLower("CN=Schema,"+cfg) + "|(schemaIDGUID=*)": {entry("CN=Member,CN=Schema", "lDAPDisplayName", "member", "schemaIDGUID", guid)},
+		strings.ToLower(pks) + "|(objectClass=*)":               {entry(pks, "nTSecurityDescriptor", sd)},
+		strings.ToLower("CN=Enrollment Services,"+pks) + "|(objectClass=pKIEnrollmentService)": {
+			entry("CN=LAB-CA,CN=Enrollment Services,"+pks, "cn", "LAB-CA", "dNSHostName", "pki.lab.local", "certificateTemplates", []string{"User", "SAN"})},
+		strings.ToLower("CN=Certificate Templates,"+pks) + "|(objectClass=pKICertificateTemplate)": {
+			entry("CN=SAN,CN=Certificate Templates,"+pks, "cn", "SAN", "msPKI-Certificate-Name-Flag", "1", "msPKI-Template-Schema-Version", "2",
+				"msPKI-Certificate-Application-Policy", "1.3.6.1.5.5.7.3.2", "nTSecurityDescriptor", sd)},
 	}}
 	shares := map[string]fs.FS{
 		`\\lab.local\sysvol`: fstest.MapFS{
@@ -131,6 +138,10 @@ func TestRun(t *testing.T) {
 	}
 	if snap.RecycleBin == nil || !*snap.RecycleBin || snap.SchemaGUIDs[secdesc.GUIDAttrMember] != "member" {
 		t.Fatal("config")
+	}
+	if p := snap.PKI; p == nil || !p.Present || p.Container == nil || len(p.CAs) != 1 || len(p.CAs[0].Templates) != 2 ||
+		len(p.Certs) != 1 || p.Certs[0].NameFlag != 1 || p.Certs[0].Usages()[0] != "1.3.6.1.5.5.7.3.2" || len(p.Certs[0].SD) == 0 {
+		t.Fatalf("pki %+v", snap.PKI)
 	}
 	if !snap.HasGap("pso") || !snap.HasGap("admin_sd_holder") {
 		t.Fatalf("gaps %+v", snap.Gaps)

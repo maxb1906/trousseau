@@ -42,7 +42,7 @@ Suite mode: `trousseau suite run --profile rapide …`, domain scope, run once f
 `domaine`, `lent`, `sysvol`, `aplomb`, thresholds and `inventaire` (offline analysis). `result.json` lists one
 finding per failed control and one gap per non-evaluable control.
 
-There are 37 controls in four families: PRIV, HYG, GPO and HYB.
+There are 47 controls in six families: PRIV, HYG, GPO, HYB, PKI (AD CS, ESC1 to ESC8) and TIER (tiered administration).
 `mapping/aplomb.yaml` maps the 57 Aplomb rules to the GPO settings that fix them.
 
 Build: `make test vet`, then `make build-all` → `dist/trousseau-windows-{amd64,arm64}.exe`.

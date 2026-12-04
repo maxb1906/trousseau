@@ -22,7 +22,7 @@ func TestOfflineAudit(t *testing.T) {
 	if code != 2 { // contrat v2 : défauts critiques sur le lab vulnérable
 		t.Fatalf("code %d: %s", code, errs)
 	}
-	if !strings.Contains(out, "lab.local: score 0/100, grade E") {
+	if !strings.Contains(out, "lab.local: score ") || !strings.Contains(out, "/100, grade E") || !strings.Contains(out, "TRS-PKI-001") {
 		t.Fatalf("summary: %s", out)
 	}
 	m, _ := filepath.Glob(filepath.Join(dir, "*.html"))

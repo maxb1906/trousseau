@@ -31,7 +31,7 @@ type Options struct {
 }
 
 // Steps in order, for progress reporting.
-var Steps = []string{"rootdse", "domain", "users", "computers", "groups", "ous", "gpos", "sysvol", "netlogon", "trusts", "psos", "config"}
+var Steps = []string{"rootdse", "domain", "users", "computers", "groups", "ous", "gpos", "sysvol", "netlogon", "trusts", "psos", "config", "pki"}
 
 type collector struct {
 	ctx  context.Context
@@ -58,7 +58,7 @@ func Run(ctx context.Context, dir ldapx.Directory, opt Options) (*model.Snapshot
 	c := &collector{ctx: ctx, dir: dir, opt: opt, snap: &model.Snapshot{
 		Schema: model.SnapshotSchema, Tool: "trousseau", CollectedAt: start.UTC(),
 	}}
-	steps := []func() error{c.rootDSE, c.domain, c.users, c.computers, c.groups, c.ous, c.gpos, c.sysvol, c.netlogon, c.trusts, c.psos, c.config}
+	steps := []func() error{c.rootDSE, c.domain, c.users, c.computers, c.groups, c.ous, c.gpos, c.sysvol, c.netlogon, c.trusts, c.psos, c.config, c.pki}
 	for i, f := range steps {
 		if err := ctx.Err(); err != nil {
 			return nil, err
@@ -207,14 +207,16 @@ func account(e *ldapx.Entry) model.Account {
 func (c *collector) users() error {
 	es, err := c.search(ldapx.Request{Base: c.snap.RootDSE.DefaultNamingContext, Scope: ldapx.ScopeSub,
 		Filter: "(&(objectCategory=person)(objectClass=user))",
-		Attrs:  append(append([]string(nil), accountAttrs...), "userPrincipalName", "displayName", "mS-DS-ConsistencyGuid")})
+		Attrs: append(append([]string(nil), accountAttrs...), "userPrincipalName", "displayName", "mS-DS-ConsistencyGuid",
+			"userWorkstations", "msDS-AssignedAuthNPolicySilo")})
 	if err != nil {
 		return err
 	}
 	for _, e := range es {
 		c.snap.Users = append(c.snap.Users, &model.User{
 			Account: account(e), UPN: e.Str("userPrincipalName"), DisplayName: e.Str("displayName"),
-			SyncAnchor: e.Has("mS-DS-ConsistencyGuid"),
+			SyncAnchor: e.Has("mS-DS-ConsistencyGuid"), Workstations: e.Str("userWorkstations"),
+			Silo: e.Str("msDS-AssignedAuthNPolicySilo"),
 		})
 	}
 	return nil
@@ -524,4 +526,54 @@ func dnsFromDN(dn string) string {
 func escapeFilter(s string) string {
 	r := strings.NewReplacer(`\`, `\5c`, `*`, `\2a`, `(`, `\28`, `)`, `\29`, "\x00", `\00`)
 	return r.Replace(s)
+}
+
+// pki reads AD CS objects from the configuration partition. A missing
+// container means no AD CS; a read error is a gap, never a failure.
+func (c *collector) pki() error {
+	base := "CN=Public Key Services,CN=Services," + c.snap.RootDSE.ConfigurationNamingContext
+	p := &model.PKI{}
+	one := func(dn string) *model.Object {
+		es, err := c.search(ldapx.Request{Base: dn, Scope: ldapx.ScopeBase, Filter: "(objectClass=*)", Attrs: []string{"whenChanged"}, SD: true})
+		if err != nil || len(es) == 0 {
+			return nil
+		}
+		o := object(es[0])
+		o.DN = dn
+		return &o
+	}
+	p.Container = one(base)
+	if p.Container == nil {
+		c.snap.PKI = p
+		return nil
+	}
+	p.Templates = one("CN=Certificate Templates," + base)
+	p.NTAuth = one("CN=NTAuthCertificates," + base)
+	cas, err := c.search(ldapx.Request{Base: "CN=Enrollment Services," + base, Scope: ldapx.ScopeOne, SD: true,
+		Filter: "(objectClass=pKIEnrollmentService)", Attrs: []string{"cn", "dNSHostName", "certificateTemplates", "msPKI-Enrollment-Servers", "whenChanged"}})
+	if err != nil {
+		c.snap.AddGap(model.GapPKI, err.Error())
+		c.snap.PKI = p
+		return nil
+	}
+	for _, e := range cas {
+		p.CAs = append(p.CAs, &model.EnrollmentService{Object: object(e), Name: e.Str("cn"), DNSHostName: e.Str("dNSHostName"),
+			Templates: e.Strs("certificateTemplates"), EnrollmentServers: e.Strs("msPKI-Enrollment-Servers")})
+	}
+	p.Present = len(p.CAs) > 0
+	ts, err := c.search(ldapx.Request{Base: "CN=Certificate Templates," + base, Scope: ldapx.ScopeOne, SD: true,
+		Filter: "(objectClass=pKICertificateTemplate)", Attrs: []string{"cn", "displayName", "msPKI-Template-Schema-Version",
+			"msPKI-Certificate-Name-Flag", "msPKI-Enrollment-Flag", "msPKI-RA-Signature", "pKIExtendedKeyUsage",
+			"msPKI-Certificate-Application-Policy", "whenChanged"}})
+	if err != nil {
+		c.snap.AddGap(model.GapPKI, err.Error())
+	}
+	for _, e := range ts {
+		p.Certs = append(p.Certs, &model.CertTemplate{Object: object(e), Name: e.Str("cn"), DisplayName: e.Str("displayName"),
+			SchemaVersion: e.IntOr("msPKI-Template-Schema-Version", 1), NameFlag: int(uint32(e.IntOr("msPKI-Certificate-Name-Flag", 0))),
+			EnrollmentFlag: e.IntOr("msPKI-Enrollment-Flag", 0), RASignatures: e.IntOr("msPKI-RA-Signature", 0),
+			EKUs: e.Strs("pKIExtendedKeyUsage"), AppPolicies: e.Strs("msPKI-Certificate-Application-Policy")})
+	}
+	c.snap.PKI = p
+	return nil
 }

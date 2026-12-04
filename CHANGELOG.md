@@ -1,5 +1,14 @@
 # Changelog
 
+## Non publié — pistes (lot geometre)
+
+- Famille **TRS-PKI** (AD CS, lecture de la partition de configuration) : ESC1, ESC2, ESC3, ESC4, ESC5 ; ESC6/ESC7
+  « non évaluable » avec la commande à lancer sur l'AC ; ESC8 en information (HTTP du CES annoncé, `certsrv` à
+  confirmer par une sonde réseau). Modèles non publiés ignorés pour ESC1-3, signalés en Élevé pour ESC4.
+- Famille **TRS-TIER** : comptes de niveau 0 sans restriction d'ouverture de session (info), membres de groupes
+  métier, absence de GPO « Interdire l'ouverture de session » pour les Admins du domaine hors DC.
+- Collecte : `userWorkstations`, `msDS-AssignedAuthNPolicySilo`, étape `pki` ; lab de test complété ; 47 contrôles.
+
 ## 1.0.0 — réorganisation des suites (décembre 2026, première publication)
 
 - Outil de la suite d'audit **Géomètre** : sous-commande `suite` (contrat v2 du socle, `trousseau suite

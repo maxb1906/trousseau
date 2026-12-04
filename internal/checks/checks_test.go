@@ -33,7 +33,7 @@ func evalLab(t *testing.T, vuln bool) map[string]Result {
 
 func TestCatalogue(t *testing.T) {
 	all := All()
-	if len(all) != 37 {
+	if len(all) != 47 {
 		t.Fatalf("%d checks", len(all))
 	}
 	for _, c := range all {
@@ -63,6 +63,8 @@ func TestVulnerableLab(t *testing.T) {
 		"TRS-GPO-004": {`\\lab.local\NETLOGON\map-drives.vbs`}, "TRS-GPO-005": {`\\lab.local\NETLOGON\logon.bat`},
 		"TRS-GPO-006": {"DC1$", "Default Domain Controllers Policy"},
 		"TRS-HYB-004": {"AZUREADSSOACC$"}, "TRS-HYB-005": {"AZUREADSSOACC$"}, "TRS-HYB-006": {"adm.dupont"},
+		"TRS-PKI-001": {"UtilisateurSAN (Utilisateur (SAN))"}, "TRS-PKI-003": {"Agent"}, "TRS-PKI-004": {"Ouvert"},
+		"TRS-PKI-005": {"NTAuthCertificates"}, "TRS-TIER-002": {"adm.dupont"}, "TRS-TIER-003": {"lab.local"},
 	}
 	for id, objs := range wantFail {
 		r := m[id]
@@ -81,6 +83,14 @@ func TestVulnerableLab(t *testing.T) {
 				t.Errorf("%s: no finding on %q", id, o)
 			}
 		}
+	}
+	for id, st := range map[string]Status{"TRS-PKI-002": Pass, "TRS-PKI-006": NotEvaluable, "TRS-PKI-007": InfoStatus, "TRS-TIER-001": InfoStatus} {
+		if m[id].Status != st {
+			t.Errorf("%s: %s, want %s", id, m[id].Status, st)
+		}
+	}
+	if f := m["TRS-PKI-007"].Findings; len(f) != 1 || f[0].Severity != High {
+		t.Errorf("ESC8: %+v", f)
 	}
 	if m["TRS-HYG-007"].Status != NotEvaluable {
 		t.Error("HYG-007 must be not evaluable for a standard user")

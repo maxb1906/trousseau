@@ -405,7 +405,67 @@ func build(vuln bool) *Lab {
 
 	b.gpos()
 	b.netlogon()
+	b.pki()
+	if vuln {
+		// adm.dupont (Domain Admins) also used for daily work: member of Compta.
+		for _, g := range s.Groups {
+			if g.SAM == "Compta" {
+				g.Members = append(g.Members, userDN("adm.dupont"))
+			}
+		}
+	}
 	return b.lab
+}
+
+// pki publishes an enterprise CA and its templates. Vulnerable lab: ESC1
+// (UtilisateurSAN), ESC3 (Agent), ESC4 (Ouvert), ESC5 (NTAuth), CES in HTTP.
+func (b *builder) pki() {
+	v := b.vuln
+	cfg := "CN=Public Key Services,CN=Services,CN=Configuration," + NC
+	tdn := func(n string) string { return "CN=" + n + ",CN=Certificate Templates," + cfg }
+	enroll := func(sid string) secdesc.ACE {
+		return ace(sid, secdesc.RightControlAccess, "0e10c968-78fb-11d2-90d4-00c04f79dc55")
+	}
+	ntauth := objSD()
+	if v {
+		ntauth = objSD(ace(string(secdesc.AuthenticatedUsers), secdesc.RightGenericWrite, ""))
+	}
+	p := &model.PKI{Present: true,
+		Container: &model.Object{DN: cfg, SD: objSD()},
+		Templates: &model.Object{DN: "CN=Certificate Templates," + cfg, SD: objSD()},
+		NTAuth:    &model.Object{DN: "CN=NTAuthCertificates," + cfg, SD: ntauth},
+	}
+	ca := &model.EnrollmentService{Object: model.Object{DN: "CN=LAB-CA,CN=Enrollment Services," + cfg, SD: objSD()},
+		Name: "LAB-CA", DNSHostName: "pki.lab.local", Templates: []string{"User", "UtilisateurSAN", "Agent", "WebServer", "Ouvert"}}
+	if v {
+		ca.EnrollmentServers = []string{"140\nhttp://pki.lab.local/LAB-CA_CES_Kerberos/service.svc/CES\n0\n1"}
+	}
+	p.CAs = []*model.EnrollmentService{ca}
+	approval := 0
+	if !v {
+		approval = model.CTFlagPendAllRequests
+	}
+	agentEnroll := rid(512)
+	if v {
+		agentEnroll = rid(513)
+	}
+	var openExtra []secdesc.ACE
+	if v {
+		openExtra = append(openExtra, ace(string(secdesc.AuthenticatedUsers), secdesc.RightWriteProp|secdesc.RightWriteDACL, ""))
+	}
+	p.Certs = []*model.CertTemplate{
+		{Object: model.Object{DN: tdn("User"), SD: objSD(enroll(rid(513)))}, Name: "User", SchemaVersion: 1,
+			NameFlag: -1509949440, EKUs: []string{"1.3.6.1.4.1.311.10.3.4", "1.3.6.1.5.5.7.3.4", "1.3.6.1.5.5.7.3.2"}},
+		{Object: model.Object{DN: tdn("UtilisateurSAN"), SD: objSD(enroll(rid(513)))}, Name: "UtilisateurSAN", DisplayName: "Utilisateur (SAN)",
+			SchemaVersion: 2, NameFlag: 1, EnrollmentFlag: approval, AppPolicies: []string{"1.3.6.1.5.5.7.3.2"}},
+		{Object: model.Object{DN: tdn("Agent"), SD: objSD(enroll(agentEnroll))}, Name: "Agent", SchemaVersion: 2,
+			AppPolicies: []string{"1.3.6.1.4.1.311.20.2.1"}},
+		{Object: model.Object{DN: tdn("WebServer"), SD: objSD(enroll(rid(512)))}, Name: "WebServer", SchemaVersion: 1,
+			NameFlag: 1, EKUs: []string{"1.3.6.1.5.5.7.3.1"}},
+		{Object: model.Object{DN: tdn("Ouvert"), SD: objSD(append([]secdesc.ACE{enroll(rid(512))}, openExtra...)...)}, Name: "Ouvert", SchemaVersion: 2,
+			AppPolicies: []string{"1.3.6.1.5.5.7.3.1"}},
+	}
+	b.s.PKI = p
 }
 
 func pickS(v bool, a, c string) string {
@@ -524,6 +584,12 @@ func (b *builder) gpos() {
 		// Fixture value: the published Microsoft sample key, not a real secret.
 		postes["Machine/Preferences/Groups/Groups.xml"] = []byte(`<?xml version="1.0" encoding="utf-8"?>
 <Groups clsid="{3125E937-EB16-4b4c-9934-544FC6D24D26}"><User clsid="{DF5F1855-51E5-4d24-8B1A-D9BDE98BA1D1}" name="admlocal" image="2" changed="2019-06-12 14:26:11" uid="{2}"><Properties action="U" newName="" fullName="" description="" cpassword="RklYVFVSRS1OT1QtQS1SRUFMLVNFQ1JFVA" changeLogon="0" noChange="1" neverExpires="1" acctDisabled="0" userName="admlocal"/></User></Groups>`)
+	}
+	if !v {
+		// Tier 0: Domain Admins and Enterprise Admins may not log on to workstations.
+		postes["Machine/Microsoft/Windows NT/SecEdit/GptTmpl.inf"] = utf16le("[Unicode]\nUnicode=yes\n[Privilege Rights]\n" +
+			"SeDenyInteractiveLogonRight = *" + rid(512) + ",*" + rid(519) + "\nSeDenyRemoteInteractiveLogonRight = *" + rid(512) + ",*" + rid(519) +
+			"\n[Version]\nsignature=\"$CHICAGO$\"\nRevision=1\n")
 	}
 	b.addGPO(GUIDPostes, "Postes-Securite", 131074, 131074, 0, gpoSD(applyAll()...), postes)
 	// Admins-Workstations: linked to the OU holding admin accounts; Helpdesk may edit it.

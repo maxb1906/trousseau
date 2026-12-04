@@ -20,7 +20,7 @@ func TestRender(t *testing.T) {
 	}
 	for _, lang := range []string{"fr", "en"} {
 		r := Build(testlab.Vulnerable().Snapshot, Options{Lang: lang, Version: "test", AplombReport: rep, Now: testlab.Now})
-		if len(r.Results) != 37 || len(r.Top) != 10 || len(r.Paths) == 0 || r.Aplomb == nil || r.Aplomb.Host == nil {
+		if len(r.Results) != 47 || len(r.Top) != 10 || len(r.Paths) == 0 || r.Aplomb == nil || r.Aplomb.Host == nil {
 			t.Fatalf("%s: incomplete report", lang)
 		}
 		h, err := r.HTML()

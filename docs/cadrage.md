@@ -165,7 +165,7 @@ trousseau/
 - Toute écriture ou correction automatique : l'outil propose des commandes, sans les exécuter.
 - Demande de tickets, cassage de hash, extraction de secrets.
 - Côté tenant Entra ID : prévu en v2, avec une connexion device code en lecture seule (`Directory.Read.All`, `Policy.Read.All`) en option, pour les rôles admin, l'accès conditionnel et la MFA des comptes privilégiés.
-- AD CS (modèles de certificats vulnérables, ESC1…) : prévu en v2, car c'est un gros chantier en soi, mais très demandé.
+- AD CS (modèles de certificats vulnérables, ESC1…) : prévu en v2, car c'est un gros chantier en soi, mais très demandé. → **Livré (pistes, 2026-12-04)** : famille TRS-PKI, cadrage `pistes/docs/cadrages/trousseau-fonctions.md` ; ESC6/7 non évaluables par LDAP, ESC8 à confirmer par Arpent.
 - Export au format BloodHound : prévu en v2.
 - Multi-forêt : en v1, uniquement le domaine du poste et les approbations listées.
 
@@ -205,3 +205,5 @@ trousseau/
 - [x] GUI Wails en v1.x ou CLI seulement ? → GUI Wails livrée dès la v1, dans le même exe que la CLI (2026-11-27)
 - [ ] Table de correspondance Aplomb : dans Trousseau (proposé) ou dans un module partagé de la suite ? → provisoirement dans Trousseau (mapping/aplomb.yaml, embarquée)
 - [ ] Lecture du tenant Entra ID : v2 optionnelle ou outil séparé ?
+- [x] Lecture du tenant Entra ID → outil séparé de la suite Géomètre (Faîtage, nom provisoire, 2026-12-03).
+- [x] Modèle par niveaux → famille TRS-TIER (2026-12-04) : niveau 0 = membres récursifs de Domain/Enterprise/Schema Admins et Administrators ; TIER-001 en information.

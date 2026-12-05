@@ -105,6 +105,7 @@
           <button class:on={currentLang() === 'fr'} onclick={() => switchLang('fr')}>FR</button>
           <button class:on={currentLang() === 'nl'} onclick={() => switchLang('nl')}>NL</button>
           <button class:on={currentLang() === 'en'} onclick={() => switchLang('en')}>EN</button>
+          <button class:on={currentLang() === 'de'} onclick={() => switchLang('de')}>DE</button>
         </div>
         <div>{app.init.account || '—'}</div>
         <div>{app.init.machine} · v{app.init.version}</div>

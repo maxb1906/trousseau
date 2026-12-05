@@ -11,7 +11,7 @@ import (
 
 func TestCatalogsComplete(t *testing.T) {
 	fr := Catalog("fr")
-	for _, l := range []string{"nl", "en"} {
+	for _, l := range []string{"nl", "en", "de"} {
 		other := Catalog(l)
 		for k, v := range fr {
 			if other[k] == "" {
@@ -31,6 +31,9 @@ func TestCatalogsComplete(t *testing.T) {
 	}
 	if Normalize("nl-BE") != "nl" || (T{FR: "a", EN: "b"}).Get("nl") != "b" || (T{FR: "a", NL: "c", EN: "b"}).Get("nl") != "c" {
 		t.Fatal("nl")
+	}
+	if Normalize("de-BE") != "de" || (T{FR: "a", EN: "b"}).Get("de") != "b" || S("de", "report.title") != "Active-Directory-Prüfung" {
+		t.Fatal("de")
 	}
 	if S("en", "report.coverage", "n", "80") != "80% of controls evaluated" || S("fr", "nope") != "nope" {
 		t.Fatal("S")

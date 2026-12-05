@@ -19,10 +19,11 @@ type T struct {
 }
 
 // Get returns the text in lang; Dutch falls back to English, then French
-// (suite contract v2), English falls back to French.
+// (suite contract v2), English falls back to French. German (optional
+// language) has no inline texts: English, then French.
 func (t T) Get(lang string) string {
 	switch Normalize(lang) {
-	case "nl":
+	case "nl", "de":
 		if t.NL != "" {
 			return t.NL
 		}
@@ -46,10 +47,10 @@ func F(fr, nl, en string, args ...any) T {
 // Same is a text identical in every language (names, identifiers).
 func Same(s string) T { return T{FR: s, NL: s, EN: s} }
 
-// Languages supported.
-var Languages = []string{"fr", "nl", "en"}
+// Languages supported (German: catalog only, inline texts in English).
+var Languages = []string{"fr", "nl", "en", "de"}
 
-// Normalize returns "fr", "nl" or "en".
+// Normalize returns "fr", "nl", "en" or "de".
 func Normalize(lang string) string {
 	l := strings.ToLower(lang)
 	switch {
@@ -57,6 +58,8 @@ func Normalize(lang string) string {
 		return "en"
 	case strings.HasPrefix(l, "nl"):
 		return "nl"
+	case strings.HasPrefix(l, "de"):
+		return "de"
 	}
 	return "fr"
 }
@@ -72,7 +75,7 @@ func Detect() string {
 	return detectOS()
 }
 
-//go:embed fr.json nl.json en.json
+//go:embed fr.json nl.json en.json de.json
 var catalogs embed.FS
 
 var strs = map[string]map[string]string{}
@@ -94,7 +97,11 @@ func init() {
 // S returns the catalog string key in lang; "{name}" placeholders are
 // replaced by pairs ("name", value…).
 func S(lang, key string, pairs ...string) string {
-	s, ok := strs[Normalize(lang)][key]
+	l := Normalize(lang)
+	s, ok := strs[l][key]
+	if !ok && l == "de" {
+		s, ok = strs["en"][key]
+	}
 	if !ok {
 		s, ok = strs["fr"][key]
 	}
